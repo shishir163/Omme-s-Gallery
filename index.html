@@ -42,7 +42,7 @@
   /* ---- themes (per-device, chosen in Settings) ----
      Light + colourful themes also give the dashboard a light panel; dark themes keep the jewel-dark panel. */
   html[data-theme="mild"], html[data-theme="deep"], html[data-theme="rose"], html[data-theme="peacock"],
-  html[data-theme="lavender"], html[data-theme="sunset"]{
+  html[data-theme="lavender"], html[data-theme="sunset"], html[data-theme="brickday"], html[data-theme="sunnyday"]{
     --d-ink:var(--ink); --d-muted:var(--muted); --d-line:rgba(0,0,0,.09); --d-card:rgba(255,255,255,.62);
     --d-td:var(--ink); --d-rowline:rgba(0,0,0,.07); --d-pos:#1f8a5a; --d-warn:#c2284f;
     --d-chip-bg:#fde3ec; --d-chip-bd:#f1a9c0; --d-chip-ink:#a1214f; --d-grid:rgba(0,0,0,.08);
@@ -939,6 +939,36 @@
   html[data-theme="blackred"] #view .tile:nth-child(even), html[data-theme="blackred"] #view .stat-grid > .card.stat:nth-child(even){background:linear-gradient(150deg,#e3263b,#7f0815); border-color:rgba(255,255,255,.45)}
   html[data-theme="blackyellow"] .btn[data-act]:not(.btn-wa), html[data-theme="blackyellow"] .btn:not(.btn-wa):not([data-act]), html[data-theme="blackyellow"] .btn-icon[data-act], html[data-theme="blackyellow"] .seg-btn, html[data-theme="blackyellow"] .dash-new, html[data-theme="blackred"] .btn[data-act]:not(.btn-wa), html[data-theme="blackred"] .btn:not(.btn-wa):not([data-act]), html[data-theme="blackred"] .btn-icon[data-act], html[data-theme="blackred"] .seg-btn, html[data-theme="blackred"] .dash-new{--c:var(--gold)}
   html[data-theme="blackyellow"] .btn.btn-gold, html[data-theme="blackyellow"] .btn.btn-primary, html[data-theme="blackyellow"] .seg-btn.on, html[data-theme="blackyellow"] .dash-new, html[data-theme="blackyellow"] #view .pitem .add, html[data-theme="blackyellow"] .side .nav button.on, html[data-theme="blackyellow"] .side .nav button.on:hover{color:#151100; text-shadow:none}
+
+  /* ---------- day themes: Brick & White, Yellow & White (with black) ---------- */
+  html[data-theme="brickday"]{ --ink:#161110; --charcoal:#2a201e; --paper:#f7f4f3; --card:#ffffff; --line:#eadfdc; --line-2:#dcc8c3;
+    --gold:#a8382a; --gold-2:#c4503f; --gold-soft:#f5ddd8; --muted:#75625e; --muted-2:#a8948f; --pos-soft:#e3f2e8; --neg-soft:#fbe0dc;
+    --side-bg:#141010; --input-bg:#ffffff; --hover:#fbf0ee; --glow:#f3e3df;
+    --shadow:0 1px 2px rgba(60,20,14,.07), 0 8px 24px rgba(60,20,14,.11);
+    --d-bg:#ffffff; --d-bg2:#f6ebe8; --d-g1:rgba(168,56,42,.14); --d-g2:rgba(0,0,0,.05);
+    --j-emerald1:#c04a38; --j-emerald2:#8e2a1f; --j-gold1:#2b2422; --j-gold2:#0d0a09;
+    --j-magenta1:#c04a38; --j-magenta2:#8e2a1f; --j-indigo1:#2b2422; --j-indigo2:#0d0a09; }
+  html[data-theme="sunnyday"]{ --ink:#141310; --charcoal:#26241c; --paper:#faf9f4; --card:#ffffff; --line:#ece7d2; --line-2:#dfd6b0;
+    --gold:#8a6800; --gold-2:#e0a900; --gold-soft:#ffefb3; --muted:#6d6854; --muted-2:#a19a7e; --pos-soft:#e3f2e8; --neg-soft:#fbe0dc;
+    --side-bg:#11100c; --input-bg:#ffffff; --hover:#fff8da; --glow:#fdf0b8;
+    --shadow:0 1px 2px rgba(80,60,0,.07), 0 8px 24px rgba(80,60,0,.11);
+    --d-bg:#ffffff; --d-bg2:#fff4c2; --d-g1:rgba(255,196,0,.24); --d-g2:rgba(0,0,0,.04);
+    --j-emerald1:#ffd429; --j-emerald2:#f2b200; --j-gold1:#ffd429; --j-gold2:#f2b200;
+    --j-magenta1:#ffd429; --j-magenta2:#f2b200; --j-indigo1:#ffd429; --j-indigo2:#f2b200; }
+  html[data-theme="brickday"] #view .tile:nth-child(3n+1), html[data-theme="brickday"] #view .stat-grid > .card.stat:nth-child(3n+1){background:linear-gradient(150deg,#bb4534,#8a281d)}
+  html[data-theme="sunnyday"] #view .tile:nth-child(3n+1), html[data-theme="sunnyday"] #view .stat-grid > .card.stat:nth-child(3n+1){background:linear-gradient(150deg,#ffd933,#f5b400); border-color:rgba(255,255,255,.7)}
+  html[data-theme="brickday"] #view .tile:nth-child(3n+2), html[data-theme="brickday"] #view .stat-grid > .card.stat:nth-child(3n+2), html[data-theme="sunnyday"] #view .tile:nth-child(3n+2), html[data-theme="sunnyday"] #view .stat-grid > .card.stat:nth-child(3n+2){background:linear-gradient(150deg,#ffffff,#eeebe6); border:1px solid #d9d2c8}
+  html[data-theme="brickday"] #view .tile:nth-child(3n), html[data-theme="brickday"] #view .stat-grid > .card.stat:nth-child(3n), html[data-theme="sunnyday"] #view .tile:nth-child(3n), html[data-theme="sunnyday"] #view .stat-grid > .card.stat:nth-child(3n){background:linear-gradient(150deg,#2b2825,#0b0a09)}
+  html[data-theme="brickday"] #view .tile:nth-child(3n+2) *, html[data-theme="brickday"] #view .stat-grid > .card.stat:nth-child(3n+2) *, html[data-theme="sunnyday"] #view .tile:nth-child(3n+2) *, html[data-theme="sunnyday"] #view .stat-grid > .card.stat:nth-child(3n+2) *, html[data-theme="sunnyday"] #view .tile:nth-child(3n+1) *, html[data-theme="sunnyday"] #view .stat-grid > .card.stat:nth-child(3n+1) *{color:#141110 !important; text-shadow:none !important}
+  html[data-theme="brickday"] .btn[data-act]:not(.btn-wa), html[data-theme="brickday"] .btn:not(.btn-wa):not([data-act]), html[data-theme="brickday"] .btn-icon[data-act], html[data-theme="brickday"] .seg-btn, html[data-theme="sunnyday"] .btn[data-act]:not(.btn-wa), html[data-theme="sunnyday"] .btn:not(.btn-wa):not([data-act]), html[data-theme="sunnyday"] .btn-icon[data-act], html[data-theme="sunnyday"] .seg-btn{--c:var(--gold)}
+  html[data-theme="sunnyday"] .btn[data-act]:not(.btn-wa), html[data-theme="sunnyday"] .btn:not(.btn-wa):not([data-act]), html[data-theme="sunnyday"] .btn-icon[data-act], html[data-theme="sunnyday"] .seg-btn{--c:#e6ac00}
+  html[data-theme="sunnyday"] .btn.btn-gold, html[data-theme="sunnyday"] .btn.btn-primary, html[data-theme="sunnyday"] .seg-btn.on, html[data-theme="sunnyday"] .dash-new, html[data-theme="sunnyday"] #view .pitem .add, html[data-theme="sunnyday"] .side .nav button.on, html[data-theme="sunnyday"] .side .nav button.on:hover{color:#141110 !important; text-shadow:none}
+  html[data-theme="sunnyday"] .btn.btn-gold, html[data-theme="sunnyday"] .btn.btn-primary, html[data-theme="sunnyday"] .seg-btn.on, html[data-theme="sunnyday"] .dash-new, html[data-theme="sunnyday"] #view .pitem .add, html[data-theme="sunnyday"] .side .nav button.on, html[data-theme="sunnyday"] .side .nav button.on:hover{
+    background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 52%, rgba(0,0,0,.05)), #ffc400}
+  html[data-theme="sunnyday"] .btn.btn-ghost, html[data-theme="sunnyday"] .btn.btn-danger, html[data-theme="sunnyday"] .btn-icon, html[data-theme="sunnyday"] .seg-btn:not(.on){color:#2a2100}
+
+  html[data-theme="brickday"] .dash-new{color:#fff !important; text-shadow:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.05) 52%, rgba(0,0,0,.08)), #a8382a}
 
   @media print{
     body{background:#fff}
@@ -4958,7 +4988,8 @@ function viewSettings(){
   const cfg=getCfg()||{};
   const curTheme=lsGet('omme_theme','mild'), curFont=lsGet('omme_font','lato');
   const light=[['mild','Mild','#f3efe7','#a9782f'],['deep','Deep','#d6c19a','#86561a'],['rose','Rose Blush','#fbe6ed','#b8326a'],
-    ['peacock','Peacock Teal','#dff1ee','#0f766e'],['lavender','Lavender','#ece7fb','#6a47c9'],['sunset','Sunset','#ffeadb','#d2491f']];
+    ['peacock','Peacock Teal','#dff1ee','#0f766e'],['lavender','Lavender','#ece7fb','#6a47c9'],['sunset','Sunset','#ffeadb','#d2491f'],
+    ['brickday','Brick & White','#ffffff','#a8382a'],['sunnyday','Yellow & White','#ffffff','#ffc400']];
   const darkT=[['dark','Dark','#1b1712','#a9782f'],['night','Night','#0a0908','#a9782f'],['midnight','Midnight Blue','#0b1220','#5f9bff'],
     ['plum','Plum Wine','#1a0d19','#e879b9'],['charcoal','Charcoal Gold','#131313','#d4a537'],
     ['blackyellow','Black & Yellow','#0b0b09','#ffd21f'],['blackred','Black & Red','#0b0809','#e3263b']];
