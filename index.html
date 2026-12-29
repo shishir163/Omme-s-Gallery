@@ -735,12 +735,12 @@
     .table-wrap{overflow-x:auto}
   }
 
-  /* ---------- phone: full-width pages, fixed top and bottom bars ---------- */
-  @media screen and (max-width:900px){
+  /* ---------- full-width pages; menus stay fixed, only the page scrolls ---------- */
+  @media screen{
     html,body{overscroll-behavior:none}
     #app{position:fixed; inset:0; flex-direction:column; min-height:0; overflow:hidden}
     .mtopbar{position:static; flex:none}
-    .shell{flex:1; min-height:0; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+    .shell{flex:1; min-height:0; grid-template-rows:minmax(0,1fr)}
     .main{padding:0 0 20px; min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
     .mbottom{position:static; flex:none}
     .modal{overscroll-behavior:contain}
@@ -754,6 +754,22 @@
     #view .card:has(> .table-wrap), #view .card:has(> table){border-radius:0; border-left:0; border-right:0; box-shadow:none}
     #view > .dash{border-radius:0; box-shadow:none; min-height:100%; padding:18px 12px}
     #view > .dash::after{display:none}
+  }
+
+  @media screen and (max-width:900px){
+    .shell{grid-template-columns:minmax(0,1fr)}
+  }
+  @media screen and (min-width:901px){
+    .shell{grid-template-columns:250px minmax(0,1fr)}
+    .side{overflow-y:auto; min-height:0}
+    #view > *{padding-left:24px; padding-right:24px}
+    #view > .view-head{padding-top:24px}
+    #view > .card, #view .row2 > .card{padding-left:24px; padding-right:24px}
+    #view div:not(.row2):has(> .card > .table-wrap), #view div:not(.row2):has(> .card > table){margin-left:-24px; margin-right:-24px}
+    #view > .dash{padding:28px 24px}
+    #view > .posview{gap:0; border-top:1px solid var(--line)}
+    #view .posview > .card{border-top:0; border-bottom:0; margin:0; padding-left:20px; padding-right:20px}
+    #view .posview > .cart{border-left:1px solid var(--line); top:0}
   }
 
   @media print{
