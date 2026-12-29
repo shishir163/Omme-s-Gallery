@@ -42,7 +42,7 @@
   /* ---- themes (per-device, chosen in Settings) ----
      Light + colourful themes also give the dashboard a light panel; dark themes keep the jewel-dark panel. */
   html[data-theme="mild"], html[data-theme="deep"], html[data-theme="rose"], html[data-theme="peacock"],
-  html[data-theme="lavender"], html[data-theme="sunset"], html[data-theme="brickday"], html[data-theme="sunnyday"], html[data-theme="pinkaes"], html[data-theme="beigeaes"]{
+  html[data-theme="lavender"], html[data-theme="sunset"], html[data-theme="brickday"], html[data-theme="sunnyday"], html[data-theme="pinkaes"], html[data-theme="beigeaes"], html[data-theme="carnival"]{
     --d-ink:var(--ink); --d-muted:var(--muted); --d-line:rgba(0,0,0,.09); --d-card:rgba(255,255,255,.62);
     --d-td:var(--ink); --d-rowline:rgba(0,0,0,.07); --d-pos:#1f8a5a; --d-warn:#c2284f;
     --d-chip-bg:#fde3ec; --d-chip-bd:#f1a9c0; --d-chip-ink:#a1214f; --d-grid:rgba(0,0,0,.08);
@@ -1012,6 +1012,47 @@
   html[data-theme="pinkaes"] .side .nav button.on, html[data-theme="pinkaes"] .side .nav button.on:hover, html[data-theme="beigeaes"] .side .nav button.on, html[data-theme="beigeaes"] .side .nav button.on:hover{color:#fff; border-color:rgba(255,255,255,.85);
     background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.04) 52%, rgba(0,0,0,.05)), var(--gold)}
   html[data-theme="pinkaes"] .mtopbar button, html[data-theme="beigeaes"] .mtopbar button{background:rgba(255,255,255,.55); border-color:rgba(255,255,255,.8)}
+
+  /* ---------- Colourful Day theme ---------- */
+  html[data-theme="carnival"]{ --ink:#15131f; --charcoal:#28243a; --paper:#f7f7fc; --card:#ffffff; --line:#e8e6f4; --line-2:#d6d2ee;
+    --gold:#6a3cf0; --gold-2:#9a6bff; --gold-soft:#ebe3ff; --muted:#68647e; --muted-2:#9d99b5; --pos-soft:#e0f5e8; --neg-soft:#ffe3e6;
+    --side-bg:#ffffff; --input-bg:#ffffff; --hover:#f4f0ff; --glow:#ece4ff;
+    --shadow:0 1px 2px rgba(60,40,140,.07), 0 8px 24px rgba(60,40,140,.12);
+    --d-bg:#ffffff; --d-bg2:#f3f0ff; --d-g1:rgba(47,140,255,.16); --d-g2:rgba(255,61,87,.13);
+    --j-emerald1:#27b5c6; --j-emerald2:#0f93a6; --j-gold1:#ff9038; --j-gold2:#f4631a;
+    --j-magenta1:#ff5f8f; --j-magenta2:#e02a62; --j-indigo1:#5f6bf5; --j-indigo2:#3b46d6; }
+  html[data-theme="carnival"] .side{color:var(--ink); border-right:1px solid var(--line)}
+  html[data-theme="carnival"] .side .brand .name, html[data-theme="carnival"] .side .brand .tag, html[data-theme="carnival"] .side .foot, html[data-theme="carnival"] .side .foot button, html[data-theme="carnival"] .side .foot button:hover{color:var(--ink)}
+  html[data-theme="carnival"] .side .brand .name{background:linear-gradient(90deg,#1583f0,#7b2ff7,#ff3347); -webkit-background-clip:text; background-clip:text; color:transparent}
+  html[data-theme="carnival"] .mtopbar{background:linear-gradient(90deg,#1583f0,#7b2ff7,#e02a62); color:#fff}
+  html[data-theme="carnival"] .side .nav button:nth-child(1), html[data-theme="carnival"] .side .nav button:nth-child(1):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(1){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #ff3347}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+1), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+1){background:linear-gradient(160deg,#ff3347,#ff6f7d)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+1), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+1), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+1){border-color:#ff3347; border-left-width:6px; background-color:color-mix(in srgb, #ff3347 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(2), html[data-theme="carnival"] .side .nav button:nth-child(2):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(2){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #f4631a}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+2), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+2){background:linear-gradient(160deg,#f4631a,#ff9038)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+2), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+2), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+2){border-color:#f4631a; border-left-width:6px; background-color:color-mix(in srgb, #f4631a 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(3), html[data-theme="carnival"] .side .nav button:nth-child(3):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(3){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #1583f0}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+3), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+3){background:linear-gradient(160deg,#1583f0,#45a6ff)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+3), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+3), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+3){border-color:#1583f0; border-left-width:6px; background-color:color-mix(in srgb, #1583f0 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(4), html[data-theme="carnival"] .side .nav button:nth-child(4):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(4){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #0f93a6}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+4), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+4){background:linear-gradient(160deg,#0f93a6,#27b5c6)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+4), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+4), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+4){border-color:#0f93a6; border-left-width:6px; background-color:color-mix(in srgb, #0f93a6 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(5), html[data-theme="carnival"] .side .nav button:nth-child(5):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(5){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #c93fe0}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+5), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+5){background:linear-gradient(160deg,#c93fe0,#e266f2)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+5), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+5), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+5){border-color:#c93fe0; border-left-width:6px; background-color:color-mix(in srgb, #c93fe0 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(6), html[data-theme="carnival"] .side .nav button:nth-child(6):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(6){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #3b46d6}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+6), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+6){background:linear-gradient(160deg,#3b46d6,#5f6bf5)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+6), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+6), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+6){border-color:#3b46d6; border-left-width:6px; background-color:color-mix(in srgb, #3b46d6 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(7), html[data-theme="carnival"] .side .nav button:nth-child(7):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(7){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #12923f}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+7), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+7){background:linear-gradient(160deg,#12923f,#2fb45c)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+7), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+7), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+7){border-color:#12923f; border-left-width:6px; background-color:color-mix(in srgb, #12923f 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button:nth-child(8), html[data-theme="carnival"] .side .nav button:nth-child(8):hover, html[data-theme="carnival"] .side .nav button.on:nth-child(8){color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.05) 52%, rgba(0,0,0,.04)), #7b2ff7}
+  html[data-theme="carnival"] #view .tile:nth-child(8n+8), html[data-theme="carnival"] #view .stat-grid > .card.stat:nth-child(8n+8){background:linear-gradient(160deg,#7b2ff7,#9d5cff)}
+  html[data-theme="carnival"] #view .pitem:nth-child(8n+8), html[data-theme="carnival"] #view #inv-tbody > tr:not(.inv-grp):nth-child(8n+8), html[data-theme="carnival"] #view #cus-tbody > tr:not(.letter-row):nth-child(8n+8){border-color:#7b2ff7; border-left-width:6px; background-color:color-mix(in srgb, #7b2ff7 8%, #fff)}
+  html[data-theme="carnival"] .side .nav button{box-shadow:inset 0 1px 1px rgba(255,255,255,.6), 0 3px 8px rgba(60,40,140,.2); border-color:rgba(255,255,255,.7)}
+  html[data-theme="carnival"] .side .nav button.on{outline:3px solid #15131f; outline-offset:1px; transform:translateX(3px)}
+  html[data-theme="carnival"] .dash-new{color:#fff; text-shadow:none; background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 52%), linear-gradient(135deg,#ff3347,#f4631a)}
+  html[data-theme="carnival"] #view .view-head h2{background:linear-gradient(90deg,#1583f0,#7b2ff7,#e02a62); -webkit-background-clip:text; background-clip:text; color:transparent; display:inline-block}
 
   @media print{
     body{background:#fff}
@@ -5033,7 +5074,8 @@ function viewSettings(){
   const light=[['mild','Mild','#f3efe7','#a9782f'],['deep','Deep','#d6c19a','#86561a'],['rose','Rose Blush','#fbe6ed','#b8326a'],
     ['peacock','Peacock Teal','#dff1ee','#0f766e'],['lavender','Lavender','#ece7fb','#6a47c9'],['sunset','Sunset','#ffeadb','#d2491f'],
     ['brickday','Brick & White','#ffffff','#a8382a'],['sunnyday','Yellow & White','#ffffff','#ffc400'],
-    ['pinkaes','Pink Aesthetic','#fde6ea','#ff8fb0'],['beigeaes','Beige Aesthetic','#ece4d8','#9a7052']];
+    ['pinkaes','Pink Aesthetic','#fde6ea','#ff8fb0'],['beigeaes','Beige Aesthetic','#ece4d8','#9a7052'],
+    ['carnival','Colourful Day','#ff3d57','#2f8cff']];
   const darkT=[['dark','Dark','#1b1712','#a9782f'],['night','Night','#0a0908','#a9782f'],['midnight','Midnight Blue','#0b1220','#5f9bff'],
     ['plum','Plum Wine','#1a0d19','#e879b9'],['charcoal','Charcoal Gold','#131313','#d4a537'],
     ['blackyellow','Black & Yellow','#0b0b09','#ffd21f'],['blackred','Black & Red','#0b0809','#e3263b']];
