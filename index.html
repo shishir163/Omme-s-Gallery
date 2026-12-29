@@ -772,6 +772,33 @@
     #view .posview > .cart{border-left:1px solid var(--line); top:0}
   }
 
+  /* ---------- colourful glossy buttons (each colour leans towards the theme accent) ---------- */
+  .btn, .btn-icon, .seg-btn, .btn-wa, .dash-new, .qlink, .cart button:not(.btn-icon){--c:var(--gold)}
+  .btn[data-act$="-save"], .btn[data-act$="-new"], .btn[data-act$="-add"], .btn[data-act="mg-do"], .btn[data-act="migrate-yes"], .btn[data-act="ln-save"]{--c:color-mix(in srgb, #12a150 84%, var(--gold))}
+  .btn-icon[data-act="sale-view"], .btn-icon[data-act$="-view"], .btn-icon[data-act="customer-hist"], .btn[data-act="recent-sales"]{--c:color-mix(in srgb, #0ea5c6 82%, var(--gold))}
+  .btn-icon[data-act$="-edit"], .btn[data-act="sale-edit"], .btn-icon[data-act="attr-ren"]{--c:color-mix(in srgb, #2f6fed 82%, var(--gold))}
+  .btn-icon[data-act="sale-return"], .btn[data-act="sale-return"], .btn[data-act="sale-cancel"]{--c:color-mix(in srgb, #f27a0c 86%, var(--gold))}
+  .btn-icon[data-act$="-del"], .btn[data-act$="-del"], .btn.btn-danger, .btn[data-act$="-clear"]{--c:color-mix(in srgb, #e5364b 86%, var(--gold))}
+  .btn[data-act="customer-new-inline"], .btn[data-act="customer-new"]{--c:color-mix(in srgb, #d9467a 80%, var(--gold))}
+  .btn[data-act*="export"], .btn[data-act*="import"], .btn[data-act^="inv-"], .btn[data-act="month-sum"], .btn[data-act="show-logs"]{--c:color-mix(in srgb, #7c4dff 74%, var(--gold))}
+
+  /* main buttons: solid and shiny */
+  .btn.btn-gold, .btn.btn-primary, .seg-btn.on, .btn-wa{
+    border:1px solid color-mix(in srgb, var(--c) 80%, #000); border-radius:999px; color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.28);
+    background:linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.12) 48%, rgba(255,255,255,0) 52%, rgba(0,0,0,.08) 100%),
+      color-mix(in srgb, var(--c) 92%, #000);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 3px 9px color-mix(in srgb, var(--c) 38%, transparent)}
+  .btn-wa{--c:#1fb857}
+  /* other buttons: light tint with a soft shine */
+  .btn.btn-ghost, .btn.btn-danger, .btn-icon, .seg-btn:not(.on), .cart button[data-act^="cart-"]:not(.btn){
+    border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:999px;
+    color:color-mix(in srgb, var(--c) 58%, var(--ink));
+    background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 55%), color-mix(in srgb, var(--c) 17%, var(--card));
+    box-shadow:0 2px 5px color-mix(in srgb, var(--c) 18%, transparent)}
+  .btn:hover, .btn-icon:hover, .seg-btn:hover{filter:brightness(1.06)}
+  .btn:active, .btn-icon:active, .seg-btn:active, .dash-new:active{filter:brightness(.94); transform:translateY(1px)}
+  .dash-new{border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 52%), linear-gradient(135deg,var(--j-gold1),var(--j-gold2))}
+
   @media print{
     body{background:#fff}
     #app,#setup,.mtopbar,.mbottom,#toast{display:none !important}
