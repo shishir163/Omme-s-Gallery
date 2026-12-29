@@ -189,7 +189,7 @@
   #lg-err{color:var(--neg); font-size:13px; font-weight:600; min-height:18px; margin:-2px 0 12px; text-align:center}
 
   /* ---------- app shell ---------- */
-  #app{display:none; min-height:100%}
+  #app{display:none; flex-direction:column; min-height:100%}
   .shell{display:grid; grid-template-columns:250px 1fr; min-height:100vh}
   .side{background:var(--side-bg); color:#e9e1d2; padding:26px 18px; display:flex; flex-direction:column; gap:26px}
   .side .brand .name{color:#f6f1e7}
@@ -733,6 +733,27 @@
     .view-head h2{font-size:24px}
     .grid2{grid-template-columns:1fr}
     .table-wrap{overflow-x:auto}
+  }
+
+  /* ---------- phone: full-width pages, fixed top and bottom bars ---------- */
+  @media screen and (max-width:900px){
+    html,body{overscroll-behavior:none}
+    #app{position:fixed; inset:0; flex-direction:column; min-height:0; overflow:hidden}
+    .mtopbar{position:static; flex:none}
+    .shell{flex:1; min-height:0; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+    .main{padding:0 0 20px; min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+    .mbottom{position:static; flex:none}
+    .modal{overscroll-behavior:contain}
+    #view > *{padding-left:12px; padding-right:12px}
+    #view > .view-head{padding-top:14px}
+    #view .row2{grid-template-columns:minmax(0,1fr)}
+    #view .row2 > *{min-width:0}
+    #view > .card, #view > .posview, #view > .row2, #view > .dash, #view > .table-wrap{padding-left:0; padding-right:0; margin-left:0; margin-right:0}
+    #view > .card, #view .posview > .card, #view .row2 > .card{padding-left:12px; padding-right:12px; border-radius:0; border-left:0; border-right:0; box-shadow:none}
+    #view div:not(.row2):has(> .card > .table-wrap), #view div:not(.row2):has(> .card > table){margin-left:-12px; margin-right:-12px}
+    #view .card:has(> .table-wrap), #view .card:has(> table){border-radius:0; border-left:0; border-right:0; box-shadow:none}
+    #view > .dash{border-radius:0; box-shadow:none; min-height:100%; padding:18px 12px}
+    #view > .dash::after{display:none}
   }
 
   @media print{
@@ -1786,7 +1807,7 @@ function setScreen(s){
   $('#login').classList.toggle('on', s === 'login');
   // keep Chrome's password manager away from the app: the password box only exists as a password box on the login screen
   const lp=$('#lg-pass'); if(lp){ if(s==='login'){ lp.disabled=false; lp.type='password'; lp.autocomplete='current-password'; } else { lp.value=''; lp.type='text'; lp.autocomplete='off'; lp.disabled=true; } }
-  $('#app').style.display = (s === 'app') ? 'block' : 'none';
+  $('#app').style.display = (s === 'app') ? 'flex' : 'none';
 }
 function loginMsg(m){ const e = $('#lg-err'); if(e) e.textContent = m || ''; }
 function authErrorText(e){
@@ -1911,6 +1932,7 @@ $('#backdrop').addEventListener('click', e=>{ if(e.target.id==='backdrop') close
 
 /* ===================== navigation ===================== */
 function setNav(v){
+  if(v!==state.view){ const m=document.querySelector('.main'); if(m) m.scrollTop=0; window.scrollTo(0,0); }
   state.view=v;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on', b.dataset.nav===v));
   if(v==='dashboard') viewDashboard();
