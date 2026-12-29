@@ -1951,16 +1951,24 @@ async function viewDashboard(){
     const cu=DB.Customers.find(x=>String(x.ID)===String(s.CustomerID||'')), rn=cu&&Array.isArray(cu.ReturnLog)?cu.ReturnLog.length:0;
     const rt=rn?' <span class="pill ret" title="returned '+rn+'">↩'+(rn>1?rn:'')+'</span>':'';
     return (tr?`<span class="rc-name" style="background:${tierBg(tr)}" title="${dm.total} dresses">${nm} · ${dm.total}</span>`:nm)+rt; };
-  const recent=(d.recent||[]).map(s=>`
+  const homeRow=s=>`
     <tr>
-      <td>${esc(s.InvoiceNo)}${(s.Preorder||delChip(s))?'<div class="chips" style="margin-top:3px">'+(s.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার'+(s.Status==='Pending'?' · Pending':'')+'</span>':'')+delChip(s)+'</div>':''}${s.Note?'<div style="margin-top:3px;font-size:11.5px;color:var(--muted)">📝 '+esc(s.Note)+'</div>':''}</td>
+      <td>${esc(s.InvoiceNo)}<div style="font-size:12px;min-width:110px">${saleItemsText(s.InvoiceNo)}</div>${(s.Preorder||delChip(s))?'<div class="chips" style="margin-top:3px">'+(s.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার'+(s.Status==='Pending'?' · Pending':'')+'</span>':'')+delChip(s)+'</div>':''}${s.Note?'<div style="margin-top:3px;font-size:11.5px;color:var(--muted)">📝 '+esc(s.Note)+'</div>':''}</td>
       <td>${custCell(s)}</td>
       <td>${fdate(s.Date)}${s.By?'<div style="font-size:11px;color:var(--d-muted)">by '+esc(userName(s.By))+'</div>':''}</td>
       <td class="num tnum">${tk(saleNet(s))}</td>
       <td class="num tnum pos">${tk(s.Profit)}</td>
       <td class="num" style="white-space:nowrap"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
-        <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="dash">Edit</button></td>
-    </tr>`).join('') || `<tr><td colspan="6" class="empty">No sales yet — record your first one from “New sale”.</td></tr>`;
+        <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="dash">Edit</button>
+        ${returnBtn(s.InvoiceNo,'dash')}</td>
+    </tr>`;
+  const homeAll=salesNewest(), homeN=state.homeN||8;
+  const recent=homeAll.slice(0,homeN).map(homeRow).join('') || `<tr><td colspan="6" class="empty">No sales yet — record your first one from “New sale”.</td></tr>`;
+  state.homeMore=function(){
+    const all=salesNewest(); state.homeN=(state.homeN||8)+25;
+    $('#home-body').innerHTML=all.slice(0,state.homeN).map(homeRow).join('');
+    $('#home-more').innerHTML=loadMoreHtml(state.homeN, all.length, 'home-more');
+  };
 
   const low=(d.lowStock||[]).map(p=>`<span class="low-chip">${esc(p.Name)} · ${Number(p.Stock)} left</span>`).join('')
     || '<span class="low-ok">Everything is well stocked. ✦</span>';
@@ -2041,7 +2049,8 @@ async function viewDashboard(){
         <h3>Recent orders</h3>
         <div class="table-wrap"><table>
           <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th class="num">Total</th><th class="num">Profit</th><th class="num"></th></tr></thead>
-          <tbody>${recent}</tbody></table></div>
+          <tbody id="home-body">${recent}</tbody></table></div>
+        <div id="home-more" style="text-align:center;margin-top:12px">${loadMoreHtml(homeN, homeAll.length, 'home-more')}</div>
       </div>
     </div>`;
 
@@ -3499,19 +3508,31 @@ function cancelSale(inv){
   api('cancelSale',{invoiceNo:inv}).then(r=>{ if(r&&r.error){ toast(r.error,'err'); return; } closeModal(); toast(inv+' deleted · dresses back in stock','ok'); afterSaleChange(); })
     .catch(e=>toast(e.message,'err'));
 }
-function recentSales(){
-  window._saleEditFrom={from:'recent'};
-  const L=DB.Sales.slice().sort((a,b)=>String(b.Date).localeCompare(String(a.Date))).slice(0,25);
-  const rows=L.map(s=>`<tr><td><strong>${esc(s.InvoiceNo)}</strong>${s.FromAd?' <span title="Came from a Facebook ad">📣</span>':''}<div style="font-size:12px;color:var(--muted)">${esc(s.CustomerName||'Walk-in')} · ${fdate(s.Date)}</div>
-      <div style="font-size:12px">${DB.SaleItems.filter(i=>String(i.InvoiceNo)===String(s.InvoiceNo)).map(i=>esc(i.ProductName)+(num(i.Qty)>1?' ×'+num(i.Qty):'')).join(', ')}</div></td>
+function salesNewest(){ return DB.Sales.slice().sort((a,b)=>String(b.Date).localeCompare(String(a.Date))); }
+function saleItemsText(no){ return DB.SaleItems.filter(i=>String(i.InvoiceNo)===String(no)).map(i=>esc(i.ProductName)+(num(i.Qty)>1?' ×'+num(i.Qty):'')).join(', '); }
+function returnBtn(no, from){ return `<button class="btn-icon" style="color:#c62828" title="Return" data-act="sale-return" data-inv="${esc(no)}" data-from="${from}">↩</button>`; }
+function loadMoreHtml(shown, total, act){ return total>shown ? `<button class="btn btn-ghost btn-sm" data-act="${act}">Load more (${total-shown} left)</button>` : ''; }
+function recentRows(L){
+  return L.map(s=>`<tr><td><strong>${esc(s.InvoiceNo)}</strong>${s.FromAd?' <span title="Came from a Facebook ad">📣</span>':''}<div style="font-size:12px;color:var(--muted)">${esc(s.CustomerName||'Walk-in')} · ${fdate(s.Date)}</div>
+      <div style="font-size:12px">${saleItemsText(s.InvoiceNo)}</div></td>
       <td class="num tnum">${tk(saleNet(s))}</td>
       <td class="num" style="white-space:nowrap"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
         <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="recent">Edit</button>
-        <button class="btn-icon" style="color:#c62828" data-act="sale-return" data-inv="${esc(s.InvoiceNo)}">↩</button></td></tr>`).join('')
+        ${returnBtn(s.InvoiceNo,'recent')}</td></tr>`).join('')
     || '<tr><td colspan="3" class="empty">No sales yet.</td></tr>';
+}
+function recentMore(){
+  const all=salesNewest(); state.recentN=(state.recentN||25)+25;
+  $('#recent-body').innerHTML=recentRows(all.slice(0,state.recentN));
+  $('#recent-more').innerHTML=loadMoreHtml(state.recentN, all.length, 'recent-more');
+}
+function recentSales(){
+  window._saleEditFrom={from:'recent'};
+  const all=salesNewest(), n=state.recentN||25;
   openModal(`<div class="modal-head"><h3>🧾 Recent sales</h3><button class="x" data-act="modal-close">×</button></div>
     <div class="modal-body"><p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">In Edit you can change dresses, lower qty or add dresses. ↩ = Return. To remove a whole order use "Delete order" in Edit.</p>
-      <div class="table-wrap"><table><tbody>${rows}</tbody></table></div></div>
+      <div class="table-wrap"><table><tbody id="recent-body">${recentRows(all.slice(0,n))}</tbody></table></div>
+      <div id="recent-more" style="text-align:center;margin-top:12px">${loadMoreHtml(n, all.length, 'recent-more')}</div></div>
     <div class="modal-foot"><button class="btn btn-ghost" data-act="modal-close">Close</button></div>`);
   $('#modal').classList.add('wide');
 }
@@ -4894,10 +4915,12 @@ document.addEventListener('click', function(e){
     case 'cus-del': delCustomer(id); break;
     case 'pos-hide': state.posHide=!posHide(); try{ localStorage.setItem('omme_pos_hide', state.posHide?'1':'0'); }catch(x){} renderProductList($('#pos-search')?$('#pos-search').value:''); break;
     case 'se-add': seAddLine(); break;
-    case 'sale-return': returnForm(el.dataset.inv); break;
+    case 'sale-return': if(el.dataset.from) window._saleEditFrom={from:el.dataset.from, cid:''}; returnForm(el.dataset.inv); break;
     case 'rt-do': doReturn(el.dataset.inv); break;
     case 'sale-cancel': cancelSale(el.dataset.inv); break;
-    case 'recent-sales': recentSales(); break;
+    case 'recent-sales': state.recentN=25; recentSales(); break;
+    case 'recent-more': recentMore(); break;
+    case 'home-more': if(state.homeMore) state.homeMore(); break;
     case 'sh-add': { const S=shipLoad(); S.rows.push(shipBlank(S.rows[S.rows.length-1])); shipSave(); renderShipment();
       const L=document.querySelectorAll('[data-f="name"]'); if(L.length) L[L.length-1].focus(); break; }
     case 'sh-dup': { const S=shipLoad(), i=Number(el.dataset.i); S.rows.splice(i+1,0,Object.assign({},S.rows[i])); shipSave(); renderShipment(); break; }
