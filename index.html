@@ -846,6 +846,53 @@
   #view #cus-tbody > tr.rc{border-left:6px solid var(--rc)}
   #view #cus-tbody > tr.rc > td:first-child{border:0; box-shadow:none}
 
+  /* ---------- calm glossy big cards and side menu ---------- */
+  #view .tile, #view .stat-grid > .card.stat{--a:var(--j-emerald1); --b:var(--j-emerald2); border-radius:18px; border:1px solid rgba(255,255,255,.22); color:#fff;
+    background:linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,0) 100%),
+      linear-gradient(150deg, color-mix(in srgb, var(--a) 62%, var(--side-bg)), color-mix(in srgb, var(--b) 58%, var(--side-bg)));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 8px 18px -10px rgba(0,0,0,.45)}
+  #view .tile.gold, #view .stat-grid > .card.stat:nth-child(4n+2){--a:var(--j-gold1); --b:var(--j-gold2)}
+  #view .tile.magenta, #view .stat-grid > .card.stat:nth-child(4n+3){--a:var(--j-magenta1); --b:var(--j-magenta2)}
+  #view .tile.indigo, #view .stat-grid > .card.stat:nth-child(4n+4){--a:var(--j-indigo1); --b:var(--j-indigo2)}
+  #view .tile.emerald{--a:var(--j-emerald1); --b:var(--j-emerald2)}
+  #view .tile .glyph{opacity:.09}
+  #view .stat-grid > .card.stat::before{display:none}
+  #view .stat-grid > .card.stat .k, #view .stat-grid > .card.stat .v, #view .stat-grid > .card.stat .m{color:#fff !important}
+
+  .side{gap:14px; padding:16px 14px 12px}
+  .side .nav{display:flex; flex-direction:column; gap:6px}
+  .side .nav button{flex:none; display:flex; align-items:center; gap:10px; width:100%; margin:0; border-radius:999px; text-decoration:none;
+    color:#eee9df; border:1px solid rgba(255,255,255,.1);
+    background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.03) 55%, rgba(255,255,255,.02));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 2px 5px rgba(0,0,0,.22)}
+  .side .nav button{padding:8px 14px}
+  .side .nav button:hover{color:#fff; text-decoration:none; filter:brightness(1.15);
+    background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05))}
+  .side .nav button.on, .side .nav button.on:hover{color:#fff; border-color:rgba(255,255,255,.35);
+    background:linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.04) 52%, rgba(0,0,0,.08)), var(--gold);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px rgba(0,0,0,.3)}
+
+  /* ---------- glass: strong reflection, rim light, press on click ---------- */
+  #view .tile, #view .stat-grid > .card.stat{position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.6), inset 0 -3px 6px rgba(255,255,255,.22), inset 0 -14px 24px rgba(0,0,0,.18), 0 10px 20px -10px rgba(0,0,0,.5);
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease}
+  #view .tile::after, #view .stat-grid > .card.stat::after{content:""; position:absolute; left:3px; right:3px; top:2px; bottom:auto; width:auto; height:46%; transform:none; pointer-events:none; opacity:1;
+    border-radius:15px 15px 60% 60% / 15px 15px 22px 22px;
+    background:linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.14) 70%, rgba(255,255,255,.06))}
+  #view .tile:hover, #view .stat-grid > .card.stat:hover{filter:brightness(1.07)}
+  #view .tile:active, #view .stat-grid > .card.stat:active{transform:scale(.975);
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.35), inset 0 -2px 4px rgba(255,255,255,.3), 0 3px 8px -5px rgba(0,0,0,.5)}
+
+  .side .nav button{position:relative; overflow:hidden; border-color:rgba(255,255,255,.3);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55), inset 0 -2px 4px rgba(255,255,255,.16), 0 3px 7px rgba(0,0,0,.35);
+    transition:transform .1s ease, box-shadow .1s ease, filter .1s ease}
+  .side .nav button::after{content:""; position:absolute; left:8px; right:8px; top:1px; height:45%; pointer-events:none; border-radius:999px;
+    background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.04))}
+  .side .nav button.on, .side .nav button.on:hover{border-color:rgba(255,255,255,.65);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.6), inset 0 -3px 6px rgba(255,255,255,.3), 0 5px 12px rgba(0,0,0,.35)}
+  .side .nav button:active{transform:scale(.96); filter:brightness(1.25);
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.45), inset 0 -1px 2px rgba(255,255,255,.3)}
+
   @media print{
     body{background:#fff}
     #app,#setup,.mtopbar,.mbottom,#toast{display:none !important}
