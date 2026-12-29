@@ -666,6 +666,7 @@
   .csel small{display:block; font-size:11.5px; color:var(--muted)}
   .hitem{display:flex; align-items:center; gap:8px; margin-top:6px}
   .pthumb.hist{width:64px; height:80px; object-fit:cover; flex:none; border-radius:8px}
+  .se-tbl .pthumb.hist{margin-bottom:5px}
 
   /* ---------- modal ---------- */
   .backdrop{position:fixed; inset:0; background:rgba(27,22,16,.5); display:none; align-items:center; justify-content:center; padding:20px; z-index:50}
@@ -3378,7 +3379,7 @@ async function saleEditForm(inv, from, cid){
     const sl=r.sale;
     const copts=custs.map(c=>`<option value="${esc(c.ID)}" ${String(sl.CustomerID)===String(c.ID)?'selected':''}>${esc(c.Name)}${c.Phone?' — '+esc(c.Phone):''}</option>`).join('');
     const lines=r.items.map(i=>`<tr>
-        <td>${esc(i.ProductName)}<div style="font-size:11px;color:var(--muted)">qty 0 = remove</div>${(i.Stitch==='Stitched'||i.Size)?`<input class="se-s" data-k="${esc(i._k)}" value="${esc(i.Size||'')}" placeholder="Size">`:''}</td>
+        <td>${thumbHtml(findProduct(i.ProductID),'hist')}${esc(i.ProductName)}<div style="font-size:11px;color:var(--muted)">qty 0 = remove</div>${(i.Stitch==='Stitched'||i.Size)?`<input class="se-s" data-k="${esc(i._k)}" value="${esc(i.Size||'')}" placeholder="Size">`:''}</td>
         <td class="num"><input class="se-q" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.Qty)}" style="width:56px;text-align:right"></td>
         <td class="num"><input class="se-p" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.SalePrice)}" style="width:76px;text-align:right"></td>
         <td class="num"><input class="se-b" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.BuyPrice)}" style="width:76px;text-align:right"></td></tr>`).join('');
@@ -3457,7 +3458,7 @@ async function afterSaleChange(){
 function seAddLine(){
   const sel=$('#se-addsel'); const p=sel&&findProduct(sel.value); if(!p) return;
   const tb=$('#se-lines'); const tr=document.createElement('tr'); tr.dataset.pid=p.ID;
-  tr.innerHTML=`<td>${esc(p.Name)} <span class="pill pos" style="font-size:10px">new</span>${p.Stitch==='Stitched'?`<div><input class="se-s" placeholder="Size" value="${esc(sizeList(p.Size).length===1?sizeList(p.Size)[0]:'')}"></div>`:''}</td>
+  tr.innerHTML=`<td>${thumbHtml(p,'hist')}${esc(p.Name)} <span class="pill pos" style="font-size:10px">new</span>${p.Stitch==='Stitched'?`<div><input class="se-s" placeholder="Size" value="${esc(sizeList(p.Size).length===1?sizeList(p.Size)[0]:'')}"></div>`:''}</td>
     <td class="num"><input class="se-q se-nq" type="number" min="0" value="1" style="width:56px;text-align:right"></td>
     <td class="num"><input class="se-p se-np" type="number" min="0" value="${num(p.SalePrice)}" style="width:76px;text-align:right"></td>
     <td class="num" style="color:var(--muted);font-size:12px">${tk(p.BuyPrice)}</td>`;
