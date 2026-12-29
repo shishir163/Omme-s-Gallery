@@ -893,6 +893,53 @@
   .side .nav button:active{transform:scale(.96); filter:brightness(1.25);
     box-shadow:inset 0 3px 8px rgba(0,0,0,.45), inset 0 -1px 2px rgba(255,255,255,.3)}
 
+  /* ---------- raised input boxes ---------- */
+  html input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html select, html textarea{
+    border:1px solid color-mix(in srgb, var(--gold) 34%, var(--line-2)) !important; border-radius:14px !important;
+    background-color:color-mix(in srgb, var(--gold) 4%, var(--card)) !important;
+    background-image:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.15) 50%, rgba(255,255,255,0)) !important; color:var(--ink) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 7px 15px -6px color-mix(in srgb, var(--gold) 50%, transparent), 0 2px 5px rgba(0,0,0,.1);
+    transition:box-shadow .12s ease, transform .12s ease}
+  html select{-webkit-appearance:none; appearance:none; padding-right:32px !important; background-repeat:no-repeat, no-repeat !important; background-position:right 12px center, 0 0 !important; background-size:11px 7px, 100% 100% !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 55%) !important}
+  html input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]):focus, html select:focus, html textarea:focus{outline:none; border-color:var(--gold) !important; transform:translateY(-1px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent), 0 10px 18px -8px color-mix(in srgb, var(--gold) 60%, transparent)}
+  html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="dark"] select, html[data-theme="dark"] textarea, html[data-theme="night"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="night"] select, html[data-theme="night"] textarea, html[data-theme="midnight"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="midnight"] select, html[data-theme="midnight"] textarea, html[data-theme="plum"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="plum"] select, html[data-theme="plum"] textarea, html[data-theme="charcoal"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="charcoal"] select, html[data-theme="charcoal"] textarea, html[data-theme="blackyellow"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="blackyellow"] select, html[data-theme="blackyellow"] textarea, html[data-theme="blackred"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="blackred"] select, html[data-theme="blackred"] textarea{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 7px 15px -6px rgba(0,0,0,.75)}
+  html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="night"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="midnight"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="plum"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="charcoal"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="blackyellow"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="blackred"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]), html[data-theme="dark"] textarea, html[data-theme="night"] textarea, html[data-theme="midnight"] textarea, html[data-theme="plum"] textarea, html[data-theme="charcoal"] textarea, html[data-theme="blackyellow"] textarea, html[data-theme="blackred"] textarea{
+    background-image:linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.02) 50%, rgba(255,255,255,0)) !important}
+
+  /* ---------- laptop New sale: product column runs to the bottom and stays there ---------- */
+  @media screen and (min-width:901px){
+    #view .posview > .pos-products{position:sticky; top:0; height:100vh; height:100dvh; max-height:none; overflow:auto; overscroll-behavior:auto}
+  }
+
+  /* ---------- themes: Black & Yellow, Black & Red ---------- */
+  html[data-theme="blackyellow"]{ --ink:#fbf5dc; --charcoal:#ece3bd; --paper:#0b0b09; --card:#17160f; --line:#2f2b17; --line-2:#4a431c;
+    --gold:#ffd21f; --gold-2:#ffe267; --gold-soft:#3a3109; --muted:#b9ae80; --muted-2:#857d5b; --pos:#4cc38a; --neg:#ff6b6b;
+    --pos-soft:#13251b; --neg-soft:#2b1717; --side-bg:#050503; --input-bg:#141309; --hover:#26230f; --glow:#2a2406;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.6);
+    --d-bg:#0b0b09; --d-bg2:#241f05; --d-g1:rgba(255,210,31,.22); --d-g2:rgba(255,170,0,.14);
+    --j-emerald1:#ffd92e; --j-emerald2:#e8a800; --j-gold1:#ffe04a; --j-gold2:#f2a900;
+    --j-magenta1:#ffd92e; --j-magenta2:#d99a00; --j-indigo1:#ffe267; --j-indigo2:#e0a200; }
+  html[data-theme="blackred"]{ --ink:#fbeced; --charcoal:#eed3d5; --paper:#0b0809; --card:#181012; --line:#321b1f; --line-2:#4f252b;
+    --gold:#ef3349; --gold-2:#ff6173; --gold-soft:#3c0f16; --muted:#bd9599; --muted-2:#886a6e; --pos:#4cc38a; --neg:#ff8a80;
+    --pos-soft:#13251b; --neg-soft:#321519; --side-bg:#050304; --input-bg:#150d0f; --hover:#2a161a; --glow:#2b080d;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.6);
+    --d-bg:#0b0809; --d-bg2:#2a070c; --d-g1:rgba(239,51,73,.26); --d-g2:rgba(160,10,30,.2);
+    --j-emerald1:#ef3349; --j-emerald2:#8d0a18; --j-gold1:#ff5a4d; --j-gold2:#b3121f;
+    --j-magenta1:#ff4668; --j-magenta2:#9c0c30; --j-indigo1:#e63950; --j-indigo2:#7a0815; }
+  html[data-theme="blackyellow"] #view .pitem, html[data-theme="blackyellow"] #view #inv-tbody > tr:not(.inv-grp), html[data-theme="blackyellow"] #view #cus-tbody > tr:not(.letter-row), html[data-theme="blackred"] #view .pitem, html[data-theme="blackred"] #view #inv-tbody > tr:not(.inv-grp), html[data-theme="blackred"] #view #cus-tbody > tr:not(.letter-row){
+    background-image:linear-gradient(165deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 38%, rgba(255,255,255,0) 39%) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px -6px rgba(0,0,0,.7)}
+  html[data-theme="blackyellow"] #view .tile:nth-child(n), html[data-theme="blackyellow"] #view .stat-grid > .card.stat:nth-child(n){background:linear-gradient(150deg,#2b2a24,#060604); border-color:rgba(255,210,31,.55)}
+  html[data-theme="blackyellow"] #view .tile:nth-child(even), html[data-theme="blackyellow"] #view .stat-grid > .card.stat:nth-child(even){background:linear-gradient(150deg,#ffdc38,#e6a500); border-color:rgba(255,255,255,.65)}
+  html[data-theme="blackyellow"] #view .tile:nth-child(even) *, html[data-theme="blackyellow"] #view .stat-grid > .card.stat:nth-child(even) *{color:#151100 !important; text-shadow:none !important}
+  html[data-theme="blackred"] #view .tile:nth-child(n), html[data-theme="blackred"] #view .stat-grid > .card.stat:nth-child(n){background:linear-gradient(150deg,#2a2224,#060405); border-color:rgba(239,51,73,.6)}
+  html[data-theme="blackred"] #view .tile:nth-child(even), html[data-theme="blackred"] #view .stat-grid > .card.stat:nth-child(even){background:linear-gradient(150deg,#e3263b,#7f0815); border-color:rgba(255,255,255,.45)}
+  html[data-theme="blackyellow"] .btn[data-act]:not(.btn-wa), html[data-theme="blackyellow"] .btn:not(.btn-wa):not([data-act]), html[data-theme="blackyellow"] .btn-icon[data-act], html[data-theme="blackyellow"] .seg-btn, html[data-theme="blackyellow"] .dash-new, html[data-theme="blackred"] .btn[data-act]:not(.btn-wa), html[data-theme="blackred"] .btn:not(.btn-wa):not([data-act]), html[data-theme="blackred"] .btn-icon[data-act], html[data-theme="blackred"] .seg-btn, html[data-theme="blackred"] .dash-new{--c:var(--gold)}
+  html[data-theme="blackyellow"] .btn.btn-gold, html[data-theme="blackyellow"] .btn.btn-primary, html[data-theme="blackyellow"] .seg-btn.on, html[data-theme="blackyellow"] .dash-new, html[data-theme="blackyellow"] #view .pitem .add, html[data-theme="blackyellow"] .side .nav button.on, html[data-theme="blackyellow"] .side .nav button.on:hover{color:#151100; text-shadow:none}
+
   @media print{
     body{background:#fff}
     #app,#setup,.mtopbar,.mbottom,#toast{display:none !important}
@@ -4913,7 +4960,8 @@ function viewSettings(){
   const light=[['mild','Mild','#f3efe7','#a9782f'],['deep','Deep','#d6c19a','#86561a'],['rose','Rose Blush','#fbe6ed','#b8326a'],
     ['peacock','Peacock Teal','#dff1ee','#0f766e'],['lavender','Lavender','#ece7fb','#6a47c9'],['sunset','Sunset','#ffeadb','#d2491f']];
   const darkT=[['dark','Dark','#1b1712','#a9782f'],['night','Night','#0a0908','#a9782f'],['midnight','Midnight Blue','#0b1220','#5f9bff'],
-    ['plum','Plum Wine','#1a0d19','#e879b9'],['charcoal','Charcoal Gold','#131313','#d4a537']];
+    ['plum','Plum Wine','#1a0d19','#e879b9'],['charcoal','Charcoal Gold','#131313','#d4a537'],
+    ['blackyellow','Black & Yellow','#0b0b09','#ffd21f'],['blackred','Black & Red','#0b0809','#e3263b']];
   const tbtn=t=>`<button class="seg-btn ${curTheme===t[0]?'on':''}" data-act="set-theme" data-theme="${t[0]}"><span class="sw" style="background:linear-gradient(135deg,${t[2]} 50%,${t[3]} 50%)"></span>${t[1]}</button>`;
   const fonts=[['lato','Lato'],['roboto','Roboto'],['poppins','Poppins'],['spartan','League Spartan'],['serif','Serif (Cormorant)']];
   $('#view').innerHTML=`
