@@ -799,6 +799,53 @@
   .btn:active, .btn-icon:active, .seg-btn:active, .dash-new:active{filter:brightness(.94); transform:translateY(1px)}
   .dash-new{border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 52%), linear-gradient(135deg,var(--j-gold1),var(--j-gold2))}
 
+  /* ---------- glossy item cards: New sale, Inventory, Customers ---------- */
+  #view .pitem, #view #inv-tbody > tr:not(.inv-grp), #view #cus-tbody > tr:not(.letter-row){
+    border:1px solid color-mix(in srgb, var(--gold) 28%, var(--line)); border-radius:18px;
+    background-color:color-mix(in srgb, var(--gold) 5%, var(--card));
+    background-image:linear-gradient(165deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.14) 38%, rgba(255,255,255,0) 39%, color-mix(in srgb, var(--gold) 9%, transparent) 100%) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px -6px color-mix(in srgb, var(--gold) 45%, transparent), 0 2px 5px rgba(0,0,0,.08)}
+  html[data-theme="dark"] #view :is(.pitem, #inv-tbody > tr:not(.inv-grp), #cus-tbody > tr:not(.letter-row)),
+  html[data-theme="night"] #view :is(.pitem, #inv-tbody > tr:not(.inv-grp), #cus-tbody > tr:not(.letter-row)),
+  html[data-theme="midnight"] #view :is(.pitem, #inv-tbody > tr:not(.inv-grp), #cus-tbody > tr:not(.letter-row)),
+  html[data-theme="plum"] #view :is(.pitem, #inv-tbody > tr:not(.inv-grp), #cus-tbody > tr:not(.letter-row)),
+  html[data-theme="charcoal"] #view :is(.pitem, #inv-tbody > tr:not(.inv-grp), #cus-tbody > tr:not(.letter-row)){
+    background-image:linear-gradient(165deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 38%, rgba(255,255,255,0) 39%) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px -6px rgba(0,0,0,.7)}
+  #view .plist{gap:12px}
+  #view .pitem .pthumb{width:62px; height:84px; border-radius:12px}
+  #view .pitem .add{width:36px; height:36px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff;
+    background:linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 52%), var(--gold); box-shadow:0 3px 8px color-mix(in srgb, var(--gold) 45%, transparent)}
+
+  /* tables shown as separate cards */
+  #view .card:has(#inv-tbody), #view .card:has(#cus-tbody){background:transparent; border:0; box-shadow:none}
+  #view .table-wrap:has(> table > #inv-tbody), #view .table-wrap:has(> table > #cus-tbody){overflow:visible}
+  #view table:has(> #inv-tbody), #view table:has(> #cus-tbody){display:block; width:100%}
+  #view table:has(> #inv-tbody) > thead, #view table:has(> #cus-tbody) > thead{display:none}
+  #view #inv-tbody, #view #cus-tbody{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:12px; padding:4px 0 8px}
+  #view #inv-tbody > tr, #view #cus-tbody > tr{display:grid; align-content:start; align-items:center; column-gap:10px; row-gap:8px; padding:12px}
+  #view #inv-tbody > tr:not(.inv-grp){grid-template-columns:1fr auto auto}
+  #view #cus-tbody > tr:not(.letter-row){grid-template-columns:1fr auto}
+  #view #inv-tbody td, #view #cus-tbody td{display:block; border:0; padding:0; background:transparent; min-width:0; text-align:left}
+  #view #inv-tbody > tr.inv-grp, #view #cus-tbody > tr.letter-row, #view #inv-tbody > tr:has(> td.empty), #view #cus-tbody > tr:has(> td.empty){grid-column:1/-1; display:block; box-shadow:none; border:0; background:none; padding:0}
+  #view #inv-tbody > tr:has(> td.empty){background-image:none !important}
+  #view #inv-tbody > tr.inv-grp > td, #view #cus-tbody > tr.letter-row > td{border-radius:10px; padding:7px 14px !important; background:color-mix(in srgb, var(--gold) 14%, var(--card)) !important}
+  #view #inv-tbody td.empty, #view #cus-tbody td.empty{padding:24px; text-align:center}
+  #view #inv-tbody .c-det, #view #inv-tbody .c-sku, #view #inv-tbody .c-buy{display:none}
+  #view #inv-tbody .inv-sub{display:block}
+  #view #inv-tbody > tr:not(.inv-grp) > td:first-child{grid-column:1/-1}
+  #view #inv-tbody .pthumb{width:70px; height:96px; border-radius:12px}
+  #view #inv-tbody td:nth-child(6){text-align:center}
+  #view #inv-tbody td:nth-child(6)::before{content:"Stock"; display:block; font-size:11px; color:var(--muted)}
+  #view #inv-tbody > tr:not(.inv-grp) > td:last-child{text-align:right}
+  #view #cus-tbody > tr:not(.letter-row) > td:nth-child(1), #view #cus-tbody > tr:not(.letter-row) > td:nth-child(3){grid-column:1/-1}
+  #view #cus-tbody td:nth-child(2){grid-column:1/-1; font-size:14px}
+  #view #cus-tbody td:nth-child(3){font-size:13px; color:var(--muted)}
+  #view #cus-tbody td:nth-child(3):empty, #view #cus-tbody td:nth-child(2):empty{display:none}
+  #view #cus-tbody > tr:not(.letter-row) > td:last-child{text-align:right; white-space:nowrap}
+  #view #cus-tbody > tr.rc{border-left:6px solid var(--rc)}
+  #view #cus-tbody > tr.rc > td:first-child{border:0; box-shadow:none}
+
   @media print{
     body{background:#fff}
     #app,#setup,.mtopbar,.mbottom,#toast{display:none !important}
