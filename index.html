@@ -1056,20 +1056,21 @@
   /* ---------- order calendar, compact reports ---------- */
   .dash-btns{display:flex; flex-direction:column; gap:10px; flex:none}
   .chart-sm{position:relative; height:190px}
-  .cal-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px} .cal-top h3{margin:0}
+  .cal-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px} .cal-top h3{margin:0} .cal-top .btn{white-space:nowrap}
   .cal-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px}
   .cal-nav select{padding:7px 10px; font-size:14px}
   .cal-nav .btn-icon{font-size:20px; line-height:1; min-width:38px; min-height:36px}
   .cal-sum{margin-left:auto; font-size:13px; color:var(--d-muted)}
   .cal-g{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px}
   .cal-w{margin-bottom:6px; font-size:11px; color:var(--d-muted); text-align:center}
-  .cal-d{height:64px; min-width:0; overflow:hidden; padding:5px 2px; border-radius:12px; border:1px solid var(--d-line); background:transparent; color:var(--d-ink); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px}
+  .cal-d{height:78px; min-width:0; overflow:hidden; padding:5px 2px; border-radius:12px; border:1px solid var(--d-line); background:transparent; color:var(--d-ink); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px}
   .cal-n{display:flex; align-items:center; gap:4px; min-height:16px} .cal-d b{font-size:14px; line-height:1}
   .cal-d i{font-style:normal; font-size:9px; line-height:1; font-weight:800; min-width:14px; padding:2px 4px; border-radius:99px; background:var(--gold); color:var(--card)}
   .cal-d em{font-style:normal; font-size:9px; line-height:1; font-weight:800; padding:3px 3px; border-radius:5px; color:#fff; white-space:nowrap}
-  .cal-d .m-live{background:#d3224f} .cal-d .m-ad{background:#1467d8}
-  .cal-tg{display:flex; gap:8px; margin:10px 0 4px}
-  .cal-tg button{border-radius:99px; padding:8px 14px; font-size:13px; border:1.5px solid; background:transparent; color:var(--d-ink)}
+  .cal-d .m-live{background:#d3224f} .cal-d .m-ad{background:#1467d8} .cal-d .m-sale{background:#14783b}
+  .cal-tg{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px}
+  .cal-tg button{border-radius:99px; padding:8px 11px; font-size:12.5px; border:1.5px solid; background:transparent; color:var(--d-ink)}
+  .cal-tg .m-sale{border-color:#14783b} .cal-tg .m-sale.on{background:#14783b; color:#fff}
   .cal-tg .m-live{border-color:#d3224f} .cal-tg .m-ad{border-color:#1467d8}
   .cal-tg .m-live.on{background:#d3224f; color:#fff} .cal-tg .m-ad.on{background:#1467d8; color:#fff}
   .cal-d.has{background:color-mix(in srgb, var(--gold) 16%, transparent); border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
@@ -1079,6 +1080,10 @@
   #cal-list{margin-top:14px; border-top:1px solid var(--d-line); padding-top:12px}
   .cal-h, .cal-r{display:flex; justify-content:space-between; gap:12px} .cal-h span, .cal-s, .cal-none{font-size:13px; color:var(--d-muted)}
   .cal-none{padding:10px 0}
+  .cal-days{margin-top:10px; font-size:13px} .cal-days > div{display:grid; grid-template-columns:1.5fr .7fr 1fr 1fr; gap:6px; padding:6px 0; border-bottom:1px solid var(--d-rowline)}
+  .cal-days span:not(:first-child){text-align:right} .cal-days .hd{font-size:11px; color:var(--d-muted)}
+  .cal-tot{display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--card); border:1.5px solid color-mix(in srgb, var(--gold) 55%, transparent)}
+  .cal-tot span:not(.tnum){display:block; font-size:12px; color:var(--muted)} .cal-tot strong{font-size:19px; color:var(--ink)} .cal-tot p{grid-column:1/-1; margin:0; font-size:12.5px; color:var(--muted)}
   .cal-o{padding:12px 0; border-bottom:1px solid var(--d-rowline); font-size:14px} .cal-o:last-child{border-bottom:0}
   .inv-pf{color:var(--pos) !important; font-weight:700} .inv-pf.neg{color:var(--neg) !important}
   .rep-h{font-size:16px; font-weight:900; text-transform:uppercase; margin:4px 0 12px}
@@ -1091,8 +1096,9 @@
     #view .rgrid > .card > *{flex:none}
     #view .rgrid > .card > .table-wrap{flex:1; min-height:0; max-height:none !important; overflow:auto}
     .cal-body{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:22px}
-    .cal-d{height:82px; padding-top:8px} .cal-d b{font-size:16px} .cal-d em{font-size:10px; padding:3px 7px} .cal-g{gap:8px}
+    .cal-d{height:90px; padding-top:8px} .cal-d b{font-size:16px} .cal-d em{font-size:10px; padding:3px 7px} .cal-g{gap:8px}
     .cal-side{position:relative; border-left:1px solid var(--d-line)}
+    .cal-tot{position:sticky; bottom:0}
     #cal-list{position:absolute; inset:0; overflow:auto; margin:0; border:0; padding:2px 4px 0 20px}
     #view .row2.rgrid > .card{padding:14px 16px; border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow)}
   }
@@ -2420,31 +2426,47 @@ async function viewDashboard(){
 }
 
 /* ===================== ORDER CALENDAR (dashboard) ===================== */
-/* FB Live / FB Ad days. Marks set by hand are kept in meta/shop (calMarks); ads from the Ads page show by themselves. */
+const CAL_MARKS=[['live','FB Live'],['ad','FB Ad'],['sale','SALE']];
+/* FB Live / FB Ad / SALE days. Marks set by hand are kept in meta/shop (calMarks); ads from the Ads page show by themselves. */
 function calMarks(k){
   const m=((getCfg().calMarks||{})[k])||{}, t=todayY();
   const auto=(DB.Ads||[]).some(a=>a.Start && String(a.Start).slice(0,10)<=k && k<=adTo(a) && (a.End || k<=t));
-  return { live:!!m.live, ad: m.ad==null ? auto : !!m.ad };
+  return { live:!!m.live, ad: m.ad==null ? auto : !!m.ad, sale:!!m.sale };
 }
-function calMark(k,t){
-  if(!k) return; const on=!calMarks(k)[t], c=Object.assign({}, getCfg()), all=Object.assign({}, c.calMarks||{});
-  all[k]=Object.assign({}, all[k]||{}); all[k][t]=on; c.calMarks=all; CFG=c;
-  const part={}; part[k]={}; part[k][t]=on;
+function calMark(t){
+  const K=calKeys(); if(!K.length) return;
+  const on=!K.every(k=>calMarks(k)[t]), c=Object.assign({}, getCfg()), all=Object.assign({}, c.calMarks||{}), part={};
+  K.forEach(k=>{ all[k]=Object.assign({}, all[k]||{}); all[k][t]=on; part[k]={}; part[k][t]=on; });
+  c.calMarks=all; CFG=c;
   if(fdb) fdb.collection('meta').doc('shop').set({ calMarks:part }, { merge:true }).catch(function(e){ toast('Sync problem: '+((e&&e.message)||e),'err'); });
-  calDraw(); toast((t==='live'?'FB Live':'FB Ad')+(on?' added · ':' removed · ')+fdate(k+'T12:00:00'),'ok');
+  calDraw(); toast(CAL_MARKS.find(x=>x[0]===t)[1]+(on?' added · ':' removed · ')+(K.length>1?K.length+' dates':fdate(K[0]+'T12:00:00')),'ok');
 }
-function calState(){ if(!state.cal){ const n=new Date(); state.cal={ y:n.getFullYear(), m:n.getMonth(), d:todayY() }; } return state.cal; }
+/* chosen dates: one, or several when "Select dates" is on */
+function calKeys(){ const c=calState(); return c.multi ? c.sel.slice().sort() : (c.d?[c.d]:[]); }
+/* sale, profit, orders and dresses per date; returns come off on the day they were taken back, like the cards above */
+function calSums(K){
+  const o={}, inv={}, rn={}; K.forEach(k=>{ o[k]={ orders:0, dresses:0, sale:0, profit:0, ret:0 }; });
+  DB.Sales.forEach(s=>{ const x=s.Date&&o[dstr(s.Date)]; if(!x) return; x.orders++; x.sale+=saleNet(s); x.profit+=num(s.Profit); inv[String(s.InvoiceNo)]=x; });
+  DB.SaleItems.forEach(i=>{ const x=inv[String(i.InvoiceNo)]; if(x) x.dresses+=num(i.Qty); });
+  DB.Returns.forEach(r=>{ const x=r.Date&&o[dstr(r.Date)]; if(!x) return; x.sale-=num(r.Amount); x.ret+=num(r.Amount); x.profit-=num(r.ProfitReversed); rn[String(r.ReturnNo)]=x; });
+  DB.ReturnItems.forEach(i=>{ const x=rn[String(i.ReturnNo)]; if(x) x.dresses-=num(i.Qty); });
+  const t={ orders:0, dresses:0, sale:0, profit:0, ret:0 }; K.forEach(k=>Object.keys(t).forEach(f=>{ t[f]+=o[k][f]; }));
+  return { by:o, t:t };
+}
+function calState(){ if(!state.cal){ const n=new Date(); state.cal={ y:n.getFullYear(), m:n.getMonth(), d:todayY(), multi:false, sel:[] }; } return state.cal; }
 function calHtml(){
   const c=calState(), pre=c.y+'-'+p2(c.m+1), by={}, now=todayY(); let n=0, sum=0, first=new Date().getFullYear();
   DB.Sales.forEach(s=>{ if(!s.Date) return; const k=dstr(s.Date), y=+k.slice(0,4); if(y<first) first=y;
     if(k.slice(0,7)===pre){ by[k]=(by[k]||0)+1; n++; sum+=saleNet(s); } });
+  DB.Returns.forEach(r=>{ if(r.Date&&dstr(r.Date).slice(0,7)===pre) sum-=num(r.Amount); });
   first=Math.min(first,c.y); const last=Math.max(new Date().getFullYear()+1,c.y);
   const years=[]; for(let y=first;y<=last;y++) years.push(y);
+  const K=calKeys();
   const lead=new Date(c.y,c.m,1).getDay(), days=new Date(c.y,c.m+1,0).getDate(); let cells='';
   for(let i=0;i<lead;i++) cells+='<span></span>';
   for(let i=1;i<=days;i++){ const k=pre+'-'+p2(i), q=by[k]||0, mk=calMarks(k);
-    cells+=`<button type="button" class="cal-d${q?' has':''}${k===now?' now':''}${k===c.d?' on':''}" data-act="cal-day" data-d="${k}" aria-label="${fdate(k+'T12:00:00')}, ${q} orders${mk.live?', FB Live':''}${mk.ad?', FB Ad':''}"><span class="cal-n"><b>${i}</b>${q?`<i>${q}</i>`:''}</span>${mk.live?'<em class="m-live">FB Live</em>':''}${mk.ad?'<em class="m-ad">FB Ad</em>':''}</button>`; }
-  return `<div class="cal-top"><h3>📅 Order calendar</h3><button type="button" class="btn btn-ghost btn-sm" data-act="cal-today">Today</button></div>
+    cells+=`<button type="button" class="cal-d${q?' has':''}${k===now?' now':''}${K.indexOf(k)>-1?' on':''}" data-act="cal-day" data-d="${k}" aria-label="${fdate(k+'T12:00:00')}, ${q} orders${CAL_MARKS.map(x=>mk[x[0]]?', '+x[1]:'').join('')}"><span class="cal-n"><b>${i}</b>${q?`<i>${q}</i>`:''}</span>${CAL_MARKS.map(x=>mk[x[0]]?'<em class="m-'+x[0]+'">'+x[1]+'</em>':'').join('')}</button>`; }
+  return `<div class="cal-top"><h3>📅 Order calendar</h3><div style="display:flex; gap:8px"><button type="button" class="btn ${c.multi?'btn-gold':'btn-ghost'} btn-sm" aria-pressed="${c.multi}" data-act="cal-multi">${c.multi?'✓ Done':'☑ Select dates'}</button><button type="button" class="btn btn-ghost btn-sm" data-act="cal-today">Today</button></div></div>
     <div class="cal-nav"><button type="button" class="btn-icon" data-act="cal-move" data-n="-1" aria-label="Previous month">‹</button>
       <select id="cal-m" aria-label="Month">${MONTHS.map((x,i)=>`<option value="${i}" ${i===c.m?'selected':''}>${x}</option>`).join('')}</select>
       <select id="cal-y" aria-label="Year">${years.map(y=>`<option ${y===c.y?'selected':''}>${y}</option>`).join('')}</select>
@@ -2453,24 +2475,32 @@ function calHtml(){
     <div class="cal-body"><div>
     <div class="cal-g cal-w">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<span>'+x+'</span>').join('')}</div>
     <div class="cal-g">${cells}</div></div>
-    <div class="cal-side"><div id="cal-list">${calDayHtml(c.d)}</div></div></div>`;
+    <div class="cal-side"><div id="cal-list">${calDayHtml(K)}</div></div></div>`;
 }
-function calDayHtml(k){
-  if(!k) return '<div class="cal-none">Tap a date to see its orders, or to mark FB Live / FB Ad.</div>';
-  const L=salesNewest().filter(s=>s.Date&&dstr(s.Date)===k), mk=calMarks(k);
-  const head=`<div class="cal-h"><strong>${fdate(k+'T12:00:00')}</strong><span>${L.length} order(s)${L.length?' · '+tk(L.reduce((a,s)=>a+saleNet(s),0)):''}</span></div>
-    <div class="cal-tg">${[['live','FB Live'],['ad','FB Ad']].map(x=>`<button type="button" class="m-${x[0]}${mk[x[0]]?' on':''}" aria-pressed="${mk[x[0]]}" data-act="cal-mark" data-d="${k}" data-t="${x[0]}">${mk[x[0]]?'✓':'＋'} ${x[1]}</button>`).join('')}</div>`;
-  if(!L.length) return head+'<div class="cal-none">No orders on this date.</div>';
-  return head+L.map(s=>`<div class="cal-o"><div class="cal-r"><div><strong>${esc(s.CustomerName||'Walk-in')}</strong><div class="cal-s">${esc(s.InvoiceNo)} · ${esc(s.Status||'Delivered')}</div></div><strong class="tnum">${tk(saleNet(s))}</strong></div>
+function calDayHtml(K){
+  const c=calState(), many=c.multi;
+  if(!K.length) return '<div class="cal-none">'+(many?'Tap the dates you want to add up. You can also change the month.':'Tap a date to see its orders, or to mark FB Live / FB Ad / SALE.')+'</div>';
+  const L=salesNewest().filter(s=>s.Date&&K.indexOf(dstr(s.Date))>-1), S=calSums(K), T=S.t, day=k=>fdate(k+'T12:00:00');
+  const pf=n=>`<span class="tnum" style="color:${n<0?'var(--neg)':'var(--pos)'}">${tk(n)}</span>`;
+  const head=`<div class="cal-h"><strong>${many?K.length+' date(s) selected':day(K[0])}</strong>${many?'<button type="button" class="btn-icon" data-act="cal-clear">Clear</button>':'<span>'+L.length+' order(s)</span>'}</div>
+    <div class="cal-tg">${CAL_MARKS.map(x=>{ const on=K.every(k=>calMarks(k)[x[0]]); return `<button type="button" class="m-${x[0]}${on?' on':''}" aria-pressed="${on}" data-act="cal-mark" data-t="${x[0]}">${on?'✓':'＋'} ${x[1]}</button>`; }).join('')}</div>
+    ${many?'<div class="cal-days"><div class="hd"><span>Date</span><span>Orders</span><span>Sale</span><span>Profit</span></div>'+K.map(k=>{ const x=S.by[k]; return '<div><span>'+day(k)+'</span><span>'+x.orders+'</span><span class="tnum">'+tk(x.sale)+'</span>'+pf(x.profit)+'</div>'; }).join('')+'</div>':''}`;
+  const foot=`<div class="cal-tot"><div><span>Total sale</span><strong class="tnum">${tk(T.sale)}</strong></div><div><span>Total profit</span><strong>${pf(T.profit)}</strong></div>
+    <p>${T.orders} order(s) · ${T.dresses} dress${T.ret?' · after returns '+tk(T.ret):''}</p></div>`;
+  if(!L.length) return head+'<div class="cal-none">No orders on '+(many?'these dates':'this date')+'.</div>'+(T.ret?foot:'');
+  return head+L.map(s=>`<div class="cal-o"><div class="cal-r"><div><strong>${esc(s.CustomerName||'Walk-in')}</strong><div class="cal-s">${many?day(dstr(s.Date))+' · ':''}${esc(s.InvoiceNo)} · ${esc(s.Status||'Delivered')}</div></div><strong class="tnum">${tk(saleNet(s))}</strong></div>
       ${DB.SaleItems.filter(i=>String(i.InvoiceNo)===String(s.InvoiceNo)).map(i=>'<div class="hitem">'+thumbHtml(findProduct(i.ProductID),'hist')+'<span>'+esc(i.ProductName)+(num(i.Qty)>1?' ×'+num(i.Qty):'')+'</span></div>').join('')}
       <div class="chips" style="margin-top:4px">${s.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার</span>':''}${delChip(s)}${preChip(s)}</div>
       <div style="margin-top:8px"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
-        <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="dash">Edit</button> ${returnBtn(s.InvoiceNo,'dash')}</div></div>`).join('');
+        <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="dash">Edit</button> ${returnBtn(s.InvoiceNo,'dash')}</div></div>`).join('')+foot;
 }
 function calDraw(){ const b=$('#cal-card'); if(b) b.innerHTML=calHtml(); }
 function calGo(y,m){ const d=new Date(y,m,1), c=calState(); c.y=d.getFullYear(); c.m=d.getMonth(); const t=todayY(); c.d=t.slice(0,7)===c.y+'-'+p2(c.m+1)?t:''; calDraw(); }
 function calMove(n){ const c=calState(); calGo(c.y,c.m+n); }
-function calPick(k){ calState().d=k; calDraw(); const l=$('#cal-list'); if(l) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function calMulti(){ const c=calState(); if(c.multi){ c.multi=false; c.sel=[]; } else { c.multi=true; c.sel=c.d?[c.d]:[]; } calDraw(); }
+function calPick(k){ const c=calState();
+  if(c.multi){ const i=c.sel.indexOf(k); if(i>-1) c.sel.splice(i,1); else c.sel.push(k); calDraw(); return; }
+  c.d=k; calDraw(); const l=$('#cal-list'); if(l) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }
 document.addEventListener('change',function(e){ const id=e.target&&e.target.id; if(id==='cal-m'||id==='cal-y') calGo(Number($('#cal-y').value),Number($('#cal-m').value)); });
 
 /* ===================== SEARCH (dashboard) ===================== */
@@ -2868,7 +2898,7 @@ function productForm(p){
       <div class="grid2">
         <div class="field"><label>SKU</label><input id="f-sku" value="${esc(p.SKU)}"></div>
         <div class="field"><label>Shipping cost (৳) <span style="font-weight:400;color:var(--muted);font-size:11px">— শুধু তোমার জন্য</span></label>
-          <input id="f-shipping" type="number" value="${p.ShippingCost||''}" placeholder="0"></div>
+          <input id="f-shipping" type="number" value="${p.ShippingCost||''}"></div>
       </div>
       <div class="grid2">
         <div class="field"><label>Buy price (৳) ${p.ID?'<span style="font-weight:400;color:var(--muted);font-size:11px">— নতুন lot-এর দাম দিতে হলে Purchase করো</span>':''}</label><input id="f-buy" type="number" value="${p.BuyPrice||''}"></div>
@@ -3509,7 +3539,7 @@ function giftApply(){
   renderCart(); toast('Gift code applied ✦ '+num(g.Pct)+'% off','ok');
 }
 function giftRemove(){
-  state.gift=null; const dz=$('#s-disc'); if(dz){ dz.readOnly=false; dz.value='0'; }
+  const had=!!state.gift; state.gift=null; const dz=$('#s-disc'); if(dz){ dz.readOnly=false; if(had) dz.value=''; }
   const gi=$('#s-gift'); if(gi) gi.value=''; const m=$('#s-gift-msg'); if(m) m.innerHTML=''; if($('#cart-tot')) renderCart();
 }
 const GIFT_ST={ active:['pos','Active'], upcoming:['amber','Starts soon'], used:['brand','Used'], expired:['warn','Expired'], cancelled:['warn','Cancelled'] };
@@ -3673,7 +3703,7 @@ function customerForm(c){
       </div>
       <div class="field"><label>Group / profession <span style="font-weight:400;color:var(--muted)">(names starting with "Dr" are Doctor automatically)</span></label>${attrSelect('Group','c-group',c.Group||'')}</div>
       <div class="field"><label>Earlier dresses <span style="font-weight:400;color:var(--muted)">(how many she bought before the app)</span></label>
-        <input id="c-prev" type="number" min="0" value="${num(c.PrevDresses)||''}" placeholder="0"></div>
+        <input id="c-prev" type="number" min="0" value="${num(c.PrevDresses)||''}"></div>
       <div class="field"><label>Address (current / latest)</label><textarea id="c-addr" rows="2">${esc(c.Address)}</textarea>
         <div class="hint">When you enter a new address, the old one is kept under "Old addresses".</div></div>
       <div class="field" id="c-old-box"></div>
@@ -3804,8 +3834,8 @@ async function saleEditForm(inv, from, cid){
     const lines=r.items.map(i=>`<tr>
         <td>${thumbHtml(findProduct(i.ProductID),'hist')}${esc(i.ProductName)}<div style="font-size:11px;color:var(--muted)">qty 0 = remove</div>${(i.Stitch==='Stitched'||i.Size)?`<input class="se-s" data-k="${esc(i._k)}" value="${esc(i.Size||'')}" placeholder="Size">`:''}</td>
         <td class="num"><input class="se-q" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.Qty)}" style="width:56px;text-align:right"></td>
-        <td class="num"><input class="se-p" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.SalePrice)}" style="width:76px;text-align:right"></td>
-        <td class="num"><input class="se-b" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.BuyPrice)}" style="width:76px;text-align:right"></td></tr>`).join('');
+        <td class="num"><input class="se-p" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.SalePrice)||''}" style="width:76px;text-align:right"></td>
+        <td class="num"><input class="se-b" data-k="${esc(i._k)}" type="number" min="0" value="${num(i.BuyPrice)||''}" style="width:76px;text-align:right"></td></tr>`).join('');
     openModal(`
       <div class="modal-head"><h3>Edit ${esc(sl.InvoiceNo)}</h3><button class="x" data-act="modal-close">×</button></div>
       <div class="modal-body">
@@ -3819,8 +3849,8 @@ async function saleEditForm(inv, from, cid){
           <button type="button" class="btn btn-ghost btn-sm" data-act="se-add">＋ Add</button></div>
         <p style="font-size:12px;color:var(--muted);margin:-4px 0 12px">When a pre-order dress arrives, enter its <strong>Buy ৳</strong> and the profit updates itself.</p>
         <div class="grid2">
-          <div class="field"><label>Discount ৳</label><input id="se-disc" type="number" value="${num(sl.Discount)}"></div>
-          <div class="field"><label>Delivery ৳ (invoice only)</label><input id="se-deliv" type="number" value="${num(sl.Delivery)}"></div>
+          <div class="field"><label>Discount ৳</label><input id="se-disc" type="number" value="${num(sl.Discount)||''}"></div>
+          <div class="field"><label>Delivery ৳ (invoice only)</label><input id="se-deliv" type="number" value="${num(sl.Delivery)||''}"></div>
         </div>
         <div style="margin:0 0 12px"><label class="chk"><input type="checkbox" id="se-pre" ${sl.Preorder?'checked':''}> ✅ প্রি-অর্ডার</label></div>
         <div style="margin:0 0 12px"><label class="chk"><input type="checkbox" id="se-ad" ${sl.FromAd?'checked':''}> 📣 Came from a Facebook ad</label></div>
@@ -3831,7 +3861,7 @@ async function saleEditForm(inv, from, cid){
         <div class="field"><label>📦 Arrived date (when the pre-order dress came)</label><input id="se-arrived" type="date" value="${esc(sl.ArrivedDate||'')}"></div>
         <div class="grid2">
           <div class="field"><label>Delivery after</label><select id="se-delafter">${delOptsHtml(sl.DeliverAfter)}</select></div>
-          <div class="field"><label>Received so far ৳ (without delivery)</label><input id="se-recv" type="number" value="${r.received}"></div>
+          <div class="field"><label>Received so far ৳ (without delivery)</label><input id="se-recv" type="number" value="${num(r.received)||''}"></div>
         </div>
         <div class="field"><label>Note</label><textarea id="se-note" rows="2" placeholder="e.g. 2 week por nibe…">${esc(sl.Note||'')}</textarea></div>
         <div id="se-tot"></div>
@@ -3885,7 +3915,7 @@ function seAddLine(){
   const tb=$('#se-lines'); const tr=document.createElement('tr'); tr.dataset.pid=p.ID;
   tr.innerHTML=`<td>${thumbHtml(p,'hist')}${esc(p.Name)} <span class="pill pos" style="font-size:10px">new</span>${p.Stitch==='Stitched'?`<div><input class="se-s" placeholder="Size" value="${esc(sizeList(p.Size).length===1?sizeList(p.Size)[0]:'')}"></div>`:''}</td>
     <td class="num"><input class="se-q se-nq" type="number" min="0" value="1" style="width:56px;text-align:right"></td>
-    <td class="num"><input class="se-p se-np" type="number" min="0" value="${num(p.SalePrice)}" style="width:76px;text-align:right"></td>
+    <td class="num"><input class="se-p se-np" type="number" min="0" value="${num(p.SalePrice)||''}" style="width:76px;text-align:right"></td>
     <td class="num" style="color:var(--muted);font-size:12px">${tk(p.BuyPrice)}</td>`;
   tb.appendChild(tr); tr.querySelectorAll('input').forEach(el=>{ el.oninput=saleEditTotals; el.onchange=saleEditTotals; });
   sel.value=''; saleEditTotals();
@@ -3895,7 +3925,7 @@ function returnForm(inv){
   const c=DB.Customers.find(x=>String(x.ID)===String(r.sale.CustomerID));
   const rows=r.items.map(i=>`<tr><td>${esc(i.ProductName)}${itemTag(i)?'<div style="font-size:11.5px;color:var(--muted)">'+esc(itemTag(i))+'</div>':''}</td>
       <td class="num">${num(i.Qty)}</td>
-      <td class="num"><input class="se-q rt-q" data-k="${esc(i._k)}" type="number" min="0" max="${num(i.Qty)}" value="${num(i.Qty)===1?1:0}" style="width:60px;text-align:right"></td>
+      <td class="num"><input class="se-q rt-q" data-k="${esc(i._k)}" type="number" min="0" max="${num(i.Qty)}" value="${num(i.Qty)===1?1:''}" style="width:60px;text-align:right"></td>
       <td class="num"><input type="checkbox" class="rt-d" data-k="${esc(i._k)}" style="width:18px;height:18px"></td></tr>`).join('');
   openModal(`<div class="modal-head"><h3>↩ Return · ${esc(inv)}</h3><button class="x" data-act="modal-close">×</button></div>
     <div class="modal-body">
@@ -3903,7 +3933,7 @@ function returnForm(inv){
       <div class="table-wrap" style="margin-bottom:12px"><table class="se-tbl"><thead><tr><th>Dress</th><th class="num">Bought</th><th class="num">Return</th><th class="num">Defect?</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="field"><label>📅 Return date</label><input id="rt-date" type="date" value="${todayY()}" max="${todayY()}"></div>
       <div class="field"><label>Reason (optional)</label><input id="rt-reason" placeholder="e.g. parcel refused / wrong size / didn't like the colour"></div>
-      <div class="field"><label>Courier return charge ৳ (optional — goes to Expenses)</label><input id="rt-charge" type="number" min="0" placeholder="0"></div>
+      <div class="field"><label>Courier return charge ৳ (optional — goes to Expenses)</label><input id="rt-charge" type="number" min="0"></div>
       <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.6">Dresses go back to stock and come off the order (the change stays in that order's month). Returning every dress removes the whole order.${c?' '+esc(c.Name)+' gets a red "↩ Returned" mark.':''}</p>
     </div>
     <div class="modal-foot"><button class="btn btn-ghost" data-act="modal-close">Cancel</button>
@@ -4157,8 +4187,9 @@ function renderSales(){
         </div>
         <div class="cart-lines" id="cart-lines"></div>
         <div class="mini">
-          <div><label class="mini-l">Discount ৳</label><input id="s-disc" type="number" value="0"></div>
-          <div><label class="mini-l">Delivery ৳ (invoice only)</label><input id="s-deliv" type="number" value="0"></div>
+          <div><label class="mini-l">Discount %</label><input id="s-discpct" type="number" inputmode="decimal" min="0" max="100"></div>
+          <div><label class="mini-l">Discount ৳</label><input id="s-disc" type="number"></div>
+          <div style="grid-column:1/-1"><label class="mini-l">Delivery ৳ (invoice only)</label><input id="s-deliv" type="number"></div>
         </div>
         <div style="margin-top:8px"><label class="mini-l">🎁 Gift code (if any)</label>
           <div style="display:flex; gap:6px"><input class="fullsel" id="s-gift" placeholder="OMME-XXXX-XXXX" autocomplete="off" autocorrect="off" spellcheck="false" style="flex:1; text-transform:uppercase; letter-spacing:.05em">
@@ -4200,7 +4231,8 @@ function renderSales(){
   const ps=$('#pos-sort'); if(ps) ps.onchange=()=>{ state.posSort=ps.value; try{ localStorage.setItem('omme_pos_sort', ps.value); }catch(e){} renderProductList($('#pos-search')?$('#pos-search').value:''); };
   bindCustSearch();
   state.gift=null; const gi=$('#s-gift'); if(gi) gi.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); giftApply(); } };
-  ['s-disc','s-deliv','s-received'].forEach(id=>{ const el=$('#'+id); if(el) el.oninput=renderCart; });
+  ['s-disc','s-deliv','s-received'].forEach(id=>{ const el=$('#'+id); if(el) el.oninput=()=>{ if(id==='s-disc') $('#s-discpct').value=''; renderCart(); }; });
+  $('#s-discpct').oninput=()=>{ if($('#s-discpct').value==='') $('#s-disc').value=''; renderCart(); };
   const pre=$('#s-pre'); if(pre) pre.onchange=()=>{ $('#s-predate-box').style.display=$('#s-arrived-box').style.display=pre.checked?'':'none'; syncStatus(); if(pre.checked && state.payMode!=='none') setPayMode('adv'); };
   const da=$('#s-delafter'); if(da) da.onchange=syncStatus;
   setPayMode(state.payMode||'full');
@@ -4247,13 +4279,18 @@ function renderCart(){
     box.querySelectorAll('[data-cart-size]').forEach(function(el){ const f=function(){ const it=state.cart.find(x=>String(x.id)===el.dataset.cartSize); if(it) it.size=el.value.trim(); }; el.onchange=f; el.oninput=f; });
   }
   if(state.gift){ let sub=0; state.cart.forEach(i=>sub+=i.qty*i.sale); const dz=$('#s-disc'); if(dz){ dz.value=Math.round(sub*num(state.gift.Pct)/100); dz.readOnly=true; } }
+  const pz=$('#s-discpct'), dz2=$('#s-disc'); let dp=0;
+  if(pz && dz2){
+    pz.readOnly=!!state.gift; if(state.gift) pz.value=''; 
+    if(pz.value!==''){ dp=Math.min(100,Math.max(0,num(pz.value))); let sub=0; state.cart.forEach(i=>sub+=i.qty*i.sale); dz2.value=Math.round(sub*dp/100)||''; }
+  }
   const t=cartTotals(); const tbox=$('#cart-tot');
   const recv=$('#s-received')?$('#s-received').value:'';
   const received = recv===''? t.total : (Number(recv)||0);
   const due = t.total - received;
   if(tbox) tbox.innerHTML=`
     <div class="totline"><span>Subtotal</span><span class="tnum">${tk(t.subtotal)}</span></div>
-    <div class="totline"><span>Discount</span><span class="tnum">− ${tk(t.discount)}</span></div>
+    <div class="totline"><span>Discount${dp?' ('+dp+'%)':''}</span><span class="tnum">− ${tk(t.discount)}</span></div>
     <div class="totline grand"><span>Total</span><span class="v tnum">${tk(t.total)}</span></div>
     <div class="totline" style="color:var(--muted)"><span>Delivery (invoice only)</span><span class="tnum">+ ${tk(t.delivery)}</span></div>
     ${t.delivery>0?`<div class="totline" style="color:var(--muted)"><span>Customer pays (invoice)</span><span class="tnum">${tk(t.payable)}</span></div>`:''}
@@ -4309,7 +4346,7 @@ async function saveSale(){
       items.map(i=>({ProductName:i.ProductName, Qty:i.Qty, SalePrice:i.SalePrice, LineTotal:i.Qty*i.SalePrice, Stitch:i.Stitch, Size:i.Size})));
     state.cart=[]; state.customerId=''; giftRemove();
     state.products=await api('listProducts'); // refresh stock
-    ['s-received','s-disc','s-deliv'].forEach(function(id){ const el=$('#'+id); if(el) el.value = id==='s-received'?'':'0'; });
+    ['s-received','s-disc','s-discpct','s-deliv'].forEach(function(id){ const el=$('#'+id); if(el) el.value=''; });
     state.payMode='full'; setPayMode('full');
     pickCustomer('');
     const dz=$('#s-delafter'); if(dz) dz.value=''; const nz=$('#s-note'); if(nz) nz.value='';
@@ -4369,7 +4406,7 @@ function showInvoice(sale, items){
       <div class="og-preorder"><span class="og-chip" id="og-shipchip" data-act="og-ship">Pre-Order Shipping (By Weight)</span>
         <div class="og-shipfields" id="og-shiprow" style="display:none">
           <div class="og-field"><label>Rate</label><input id="og-shiprate" type="number" value="${shipRateDef}" placeholder="Tk / kg"></div>
-          <div class="og-field"><label>Weight</label><input id="og-shipwt" type="number" value="${wtG||''}" placeholder="0"></div>
+          <div class="og-field"><label>Weight</label><input id="og-shipwt" type="number" value="${wtG||''}"></div>
           <div class="og-chips">${chip('su','kg','KG',!wtG,1)}${chip('su','g','Gram',!!wtG,1)}</div>
           <div class="og-shipout">Shipping <strong id="og-shipcalc">Tk 0</strong></div></div></div>
       <div class="og-totals">
@@ -4978,7 +5015,7 @@ function renderNewPurchase(){
           <select class="fullsel" id="pur-sup"><option value="">— none —</option>${supOpts}</select>
           <button class="btn btn-ghost btn-sm" style="margin-top:8px" data-act="sup-new-inline">＋ New supplier</button></div>
         <div class="cart-lines" id="pur-lines" style="margin-top:12px"></div>
-        <div style="margin-top:8px"><label class="mini-l">Amount paid now (৳)</label><input class="fullsel" id="pur-paid" type="number" value="0"></div>
+        <div style="margin-top:8px"><label class="mini-l">Amount paid now (৳)</label><input class="fullsel" id="pur-paid" type="number"></div>
         <div id="pur-tot" style="margin-top:12px"></div>
         <div style="display:flex; gap:8px; margin-top:14px">
           <button class="btn btn-ghost btn-sm" data-act="pur-clear">Clear</button>
@@ -5010,7 +5047,7 @@ function renderPurLines(){
         <button data-act="pur-inc" data-id="${esc(i.id)}">+</button></div>
       <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end">
         <span style="font-size:11px;color:var(--muted)">buy ৳</span>
-        <input type="number" value="${i.buy}" data-buy="${esc(i.id)}" style="width:74px;padding:5px 7px;border:1px solid var(--line-2);border-radius:7px">
+        <input type="number" value="${i.buy||''}" data-buy="${esc(i.id)}" style="width:74px;padding:5px 7px;border:1px solid var(--line-2);border-radius:7px">
         <button class="rm" data-act="pur-del" data-id="${esc(i.id)}">✕</button></div>
     </div>`).join('');
   // bind buy-price inputs
@@ -5083,7 +5120,7 @@ async function viewPurchase(no){
         <div class="table-wrap"><table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Buy</th><th class="num">Total</th></tr></thead><tbody>${items}</tbody></table></div>
         <div style="margin-top:14px" class="totline grand"><span>Total</span><span class="v tnum">${tk(pu.Total)}</span></div>
         <div class="field" style="margin-top:14px"><label>Amount paid (৳) — update to settle due</label>
-          <input id="pay-amt" type="number" value="${Number(pu.Paid)||0}"></div>
+          <input id="pay-amt" type="number" value="${Number(pu.Paid)||''}"></div>
         <div class="totline"><span>Due</span><span class="tnum" id="pay-due" style="${Number(pu.Due)>0?'color:var(--neg);font-weight:600':''}">${tk(pu.Due)}</span></div>
       </div>
       <div class="modal-foot"><button class="btn btn-ghost" data-act="modal-close">Close</button>
@@ -5356,7 +5393,9 @@ document.addEventListener('click', function(e){
     case 'recent-sales': state.recentN=25; recentSales(); break;
     case 'recent-more': recentMore(); break;
     case 'cal-day': calPick(el.dataset.d); break;
-    case 'cal-mark': calMark(el.dataset.d, el.dataset.t); break;
+    case 'cal-mark': calMark(el.dataset.t); break;
+    case 'cal-multi': calMulti(); break;
+    case 'cal-clear': calState().sel=[]; calDraw(); break;
     case 'cal-move': calMove(Number(el.dataset.n)); break;
     case 'cal-today': state.cal=null; calDraw(); break;
     case 'brand-more': state.brandN=(state.brandN||8)+10; brandDraw(); break;
