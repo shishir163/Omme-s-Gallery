@@ -703,6 +703,7 @@
   .mtopbar{display:none}
   .mbottom{display:none}
   @media (max-width:900px){
+    .tiles .tile:nth-child(9){grid-column:1/-1}
     .shell{grid-template-columns:1fr}
     .side{display:none}
     .mtopbar{display:flex; align-items:center; justify-content:space-between;
@@ -1054,19 +1055,23 @@
 
   /* ---------- order calendar, compact reports ---------- */
   .dash-btns{display:flex; flex-direction:column; gap:10px; flex:none}
-  .d-side{display:grid; gap:16px; min-width:0}
-  .dash .d-row > *{min-width:0}
   .chart-sm{position:relative; height:190px}
   .cal-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px} .cal-top h3{margin:0}
   .cal-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px}
   .cal-nav select{padding:7px 10px; font-size:14px}
   .cal-nav .btn-icon{font-size:20px; line-height:1; min-width:38px; min-height:36px}
   .cal-sum{margin-left:auto; font-size:13px; color:var(--d-muted)}
-  .cal-g{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+  .cal-g{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px}
   .cal-w{margin-bottom:6px; font-size:11px; color:var(--d-muted); text-align:center}
-  .cal-d{height:50px; padding:4px; border-radius:12px; border:1px solid var(--d-line); background:transparent; color:var(--d-ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px}
-  .cal-d b{font-size:14px; line-height:1}
-  .cal-d i{font-style:normal; font-size:11px; line-height:1; font-weight:800; min-width:20px; padding:3px 6px; border-radius:99px; background:var(--gold); color:var(--card)}
+  .cal-d{height:64px; min-width:0; overflow:hidden; padding:5px 2px; border-radius:12px; border:1px solid var(--d-line); background:transparent; color:var(--d-ink); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px}
+  .cal-n{display:flex; align-items:center; gap:4px; min-height:16px} .cal-d b{font-size:14px; line-height:1}
+  .cal-d i{font-style:normal; font-size:9px; line-height:1; font-weight:800; min-width:14px; padding:2px 4px; border-radius:99px; background:var(--gold); color:var(--card)}
+  .cal-d em{font-style:normal; font-size:9px; line-height:1; font-weight:800; padding:3px 3px; border-radius:5px; color:#fff; white-space:nowrap}
+  .cal-d .m-live{background:#d3224f} .cal-d .m-ad{background:#1467d8}
+  .cal-tg{display:flex; gap:8px; margin:10px 0 4px}
+  .cal-tg button{border-radius:99px; padding:8px 14px; font-size:13px; border:1.5px solid; background:transparent; color:var(--d-ink)}
+  .cal-tg .m-live{border-color:#d3224f} .cal-tg .m-ad{border-color:#1467d8}
+  .cal-tg .m-live.on{background:#d3224f; color:#fff} .cal-tg .m-ad.on{background:#1467d8; color:#fff}
   .cal-d.has{background:color-mix(in srgb, var(--gold) 16%, transparent); border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
   .cal-d.now{border:2px solid var(--gold)}
   .cal-d.on{box-shadow:0 0 0 2px var(--d-ink)}
@@ -1081,6 +1086,14 @@
   @media screen{ #view .row2.rgrid{margin-bottom:16px} }
   @media screen and (min-width:901px){
     #view > .row2.rgrid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:0 24px}
+    #view .rgrid > .wide2{grid-column:1/-1}
+    #view .rgrid > .card:has(.rt){height:372px; display:flex; flex-direction:column}
+    #view .rgrid > .card > *{flex:none}
+    #view .rgrid > .card > .table-wrap{flex:1; min-height:0; max-height:none !important; overflow:auto}
+    .cal-body{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:22px}
+    .cal-d{height:82px; padding-top:8px} .cal-d b{font-size:16px} .cal-d em{font-size:10px; padding:3px 7px} .cal-g{gap:8px}
+    .cal-side{position:relative; border-left:1px solid var(--d-line)}
+    #cal-list{position:absolute; inset:0; overflow:auto; margin:0; border:0; padding:2px 4px 0 20px}
     #view .row2.rgrid > .card{padding:14px 16px; border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow)}
   }
 
@@ -1543,7 +1556,7 @@ function preTimeCard(){
   return `<div class="card panel"><h3>📦 Pre-order delivery time <span class="count">all time</span></h3>
     <p style="margin:0 0 10px">${done.length?'Average <strong>'+Math.round(sum/done.length)+' days</strong> · '+done.length+' order(s)':'No arrived pre-order yet.'}</p>
     <div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt"><thead><tr><th>Dress</th><th class="num">Orders</th><th class="num">Average</th><th class="num">Days</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-    ${wait.length?`<div class="card panel"><h3>⏳ Still waiting <span class="count">${wait.length}</span></h3><div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt"><thead><tr><th>Customer / dress</th><th class="num">Ordered</th><th class="num">Waiting</th><th></th></tr></thead><tbody>${wrows}</tbody></table></div></div>`:''}`;
+    <div class="card panel"><h3>⏳ Still waiting <span class="count">${wait.length}</span></h3><div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt"><thead><tr><th>Customer / dress</th><th class="num">Ordered</th><th class="num">Waiting</th><th></th></tr></thead><tbody>${wrows||'<tr><td colspan="4" class="empty">No pre-order is waiting.</td></tr>'}</tbody></table></div></div>`;
 }
 const DELIVER_OPTS=[['','— (none)'],['3 days','3 days'],['1 week','1 week'],['2 weeks','2 weeks'],['3 weeks','3 weeks'],['1 month','1 month']];
 function deliverDays(l){ return ({'3 days':3,'1 week':7,'2 weeks':14,'3 weeks':21,'1 month':30})[l]||0; }
@@ -2313,11 +2326,15 @@ async function viewDashboard(){
   let d;
   try{ d=await api('dashboard'); }catch(e){ if(e.message!=='AUTH') $('#view').innerHTML='<div class="empty"><div class="big">Could not load</div>'+esc(e.message)+'</div>'; return; }
 
-  const months=[]; const now=new Date(); const yr=d.year||now.getFullYear();
-  for(let m=0;m<12;m++){ const key=yr+'-'+('0'+(m+1)).slice(-2); months.push({label:MONTHS[m], val:d.monthly[key]||0}); }
+  const yr=d.year||new Date().getFullYear();
 
   const greet=(()=>{ const h=new Date().getHours(); return h<12?'Good morning':h<17?'Good afternoon':'Good evening'; })();
   const dateStr=(()=>{ const n=new Date(); return n.getDate()+' '+MONTHS[n.getMonth()]+', '+n.getFullYear(); })();
+  const mkNow=ym(new Date()), mInv={}; let mOrders=0, mDress=0;
+  DB.Sales.forEach(s=>{ if(s.Date&&ym(s.Date)===mkNow){ mOrders++; mInv[String(s.InvoiceNo)]=1; } });
+  DB.SaleItems.forEach(i=>{ if(mInv[String(i.InvoiceNo)]) mDress+=num(i.Qty); });
+  const mRet={}; DB.Returns.forEach(r=>{ if(r.Date&&ym(r.Date)===mkNow) mRet[String(r.ReturnNo)]=1; });
+  DB.ReturnItems.forEach(i=>{ if(mRet[String(i.ReturnNo)]) mDress-=num(i.Qty); });
   const curMonName=MONTHS[new Date().getMonth()]; const prevMonName=MONTHS[(new Date().getMonth()+11)%12];
 
   $('#view').innerHTML=`
@@ -2375,30 +2392,47 @@ async function viewDashboard(){
           <div class="tv" data-count="${d.preMonth.count}" data-plain="1">0</div>
           <div class="tm">dress · ${d.preMonth.pending} pending · ${d.preMonth.delivered} delivered</div>
         </div>
-      </div>
-
-      <div class="d-row">
-        <div class="d-card" id="cal-card">${calHtml()}</div>
-        <div class="d-side">
-          <div class="d-card">
-            <h3>Total stock</h3>
-            <div style="font-size:46px; font-weight:900; color:var(--j-emerald1); line-height:1; margin-bottom:10px">${d.totalStock||0}</div>
-            <div style="font-size:13px; color:var(--d-muted)">${d.productCount} ধরনের পণ্য</div>
-          </div>
-          <div class="d-card">
-            <h3>Monthly sales <span class="yr">${yr}</span></h3>
-            <div class="chart-sm"><canvas id="mchart"></canvas></div>
-          </div>
+        <div class="tile emerald" style="animation-delay:.36s">
+          <span class="glyph">🧾</span>
+          <div class="tk">Total orders · This Month</div>
+          <div class="tv" data-count="${mOrders}" data-plain="1">0</div>
+          <div class="tm">${curMonName} ${yr}</div>
+        </div>
+        <div class="tile magenta" style="animation-delay:.42s">
+          <span class="glyph">👗</span>
+          <div class="tk">Dresses sold · This Month</div>
+          <div class="tv" data-count="${mDress}" data-plain="1">0</div>
+          <div class="tm">after returns</div>
+        </div>
+        <div class="tile indigo" style="animation-delay:.48s">
+          <span class="glyph">▤</span>
+          <div class="tk">Total stock</div>
+          <div class="tv" data-count="${d.totalStock||0}" data-plain="1">0</div>
+          <div class="tm">${d.productCount} ধরনের পণ্য</div>
         </div>
       </div>
+
+      <div class="d-card" id="cal-card">${calHtml()}</div>
     </div>`;
 
   animateTiles();
-  drawChart(months);
   const gi=$('#gs-input'); if(gi){ let gt; gi.oninput=()=>{ clearTimeout(gt); gt=setTimeout(()=>globalSearch(gi.value),120); }; }
 }
 
 /* ===================== ORDER CALENDAR (dashboard) ===================== */
+/* FB Live / FB Ad days. Marks set by hand are kept in meta/shop (calMarks); ads from the Ads page show by themselves. */
+function calMarks(k){
+  const m=((getCfg().calMarks||{})[k])||{}, t=todayY();
+  const auto=(DB.Ads||[]).some(a=>a.Start && String(a.Start).slice(0,10)<=k && k<=adTo(a) && (a.End || k<=t));
+  return { live:!!m.live, ad: m.ad==null ? auto : !!m.ad };
+}
+function calMark(k,t){
+  if(!k) return; const on=!calMarks(k)[t], c=Object.assign({}, getCfg()), all=Object.assign({}, c.calMarks||{});
+  all[k]=Object.assign({}, all[k]||{}); all[k][t]=on; c.calMarks=all; CFG=c;
+  const part={}; part[k]={}; part[k][t]=on;
+  if(fdb) fdb.collection('meta').doc('shop').set({ calMarks:part }, { merge:true }).catch(function(e){ toast('Sync problem: '+((e&&e.message)||e),'err'); });
+  calDraw(); toast((t==='live'?'FB Live':'FB Ad')+(on?' added · ':' removed · ')+fdate(k+'T12:00:00'),'ok');
+}
 function calState(){ if(!state.cal){ const n=new Date(); state.cal={ y:n.getFullYear(), m:n.getMonth(), d:todayY() }; } return state.cal; }
 function calHtml(){
   const c=calState(), pre=c.y+'-'+p2(c.m+1), by={}, now=todayY(); let n=0, sum=0, first=new Date().getFullYear();
@@ -2408,22 +2442,24 @@ function calHtml(){
   const years=[]; for(let y=first;y<=last;y++) years.push(y);
   const lead=new Date(c.y,c.m,1).getDay(), days=new Date(c.y,c.m+1,0).getDate(); let cells='';
   for(let i=0;i<lead;i++) cells+='<span></span>';
-  for(let i=1;i<=days;i++){ const k=pre+'-'+p2(i), q=by[k]||0;
-    cells+=`<button type="button" class="cal-d${q?' has':''}${k===now?' now':''}${k===c.d?' on':''}" data-act="cal-day" data-d="${k}" aria-label="${fdate(k+'T12:00:00')}, ${q} orders"><b>${i}</b>${q?`<i>${q}</i>`:''}</button>`; }
+  for(let i=1;i<=days;i++){ const k=pre+'-'+p2(i), q=by[k]||0, mk=calMarks(k);
+    cells+=`<button type="button" class="cal-d${q?' has':''}${k===now?' now':''}${k===c.d?' on':''}" data-act="cal-day" data-d="${k}" aria-label="${fdate(k+'T12:00:00')}, ${q} orders${mk.live?', FB Live':''}${mk.ad?', FB Ad':''}"><span class="cal-n"><b>${i}</b>${q?`<i>${q}</i>`:''}</span>${mk.live?'<em class="m-live">FB Live</em>':''}${mk.ad?'<em class="m-ad">FB Ad</em>':''}</button>`; }
   return `<div class="cal-top"><h3>📅 Order calendar</h3><button type="button" class="btn btn-ghost btn-sm" data-act="cal-today">Today</button></div>
     <div class="cal-nav"><button type="button" class="btn-icon" data-act="cal-move" data-n="-1" aria-label="Previous month">‹</button>
       <select id="cal-m" aria-label="Month">${MONTHS.map((x,i)=>`<option value="${i}" ${i===c.m?'selected':''}>${x}</option>`).join('')}</select>
       <select id="cal-y" aria-label="Year">${years.map(y=>`<option ${y===c.y?'selected':''}>${y}</option>`).join('')}</select>
       <button type="button" class="btn-icon" data-act="cal-move" data-n="1" aria-label="Next month">›</button>
       <span class="cal-sum">${n} order(s) · ${tk(sum)}</span></div>
+    <div class="cal-body"><div>
     <div class="cal-g cal-w">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<span>'+x+'</span>').join('')}</div>
-    <div class="cal-g">${cells}</div>
-    <div id="cal-list">${calDayHtml(c.d)}</div>`;
+    <div class="cal-g">${cells}</div></div>
+    <div class="cal-side"><div id="cal-list">${calDayHtml(c.d)}</div></div></div>`;
 }
 function calDayHtml(k){
-  if(!k) return '<div class="cal-none">Tap a date to see its orders.</div>';
-  const L=salesNewest().filter(s=>s.Date&&dstr(s.Date)===k);
-  const head=`<div class="cal-h"><strong>${fdate(k+'T12:00:00')}</strong><span>${L.length} order(s)${L.length?' · '+tk(L.reduce((a,s)=>a+saleNet(s),0)):''}</span></div>`;
+  if(!k) return '<div class="cal-none">Tap a date to see its orders, or to mark FB Live / FB Ad.</div>';
+  const L=salesNewest().filter(s=>s.Date&&dstr(s.Date)===k), mk=calMarks(k);
+  const head=`<div class="cal-h"><strong>${fdate(k+'T12:00:00')}</strong><span>${L.length} order(s)${L.length?' · '+tk(L.reduce((a,s)=>a+saleNet(s),0)):''}</span></div>
+    <div class="cal-tg">${[['live','FB Live'],['ad','FB Ad']].map(x=>`<button type="button" class="m-${x[0]}${mk[x[0]]?' on':''}" aria-pressed="${mk[x[0]]}" data-act="cal-mark" data-d="${k}" data-t="${x[0]}">${mk[x[0]]?'✓':'＋'} ${x[1]}</button>`).join('')}</div>`;
   if(!L.length) return head+'<div class="cal-none">No orders on this date.</div>';
   return head+L.map(s=>`<div class="cal-o"><div class="cal-r"><div><strong>${esc(s.CustomerName||'Walk-in')}</strong><div class="cal-s">${esc(s.InvoiceNo)} · ${esc(s.Status||'Delivered')}</div></div><strong class="tnum">${tk(saleNet(s))}</strong></div>
       ${DB.SaleItems.filter(i=>String(i.InvoiceNo)===String(s.InvoiceNo)).map(i=>'<div class="hitem">'+thumbHtml(findProduct(i.ProductID),'hist')+'<span>'+esc(i.ProductName)+(num(i.Qty)>1?' ×'+num(i.Qty):'')+'</span></div>').join('')}
@@ -4593,6 +4629,10 @@ function renderReports(d){
       </div>
 
     <div class="row2 rgrid">
+      <div class="card panel wide2">
+        <h3>Monthly sales <span class="count">${d.yoy.year}</span></h3>
+        <div class="chart-sm"><canvas id="mchart"></canvas></div>
+      </div>
       <div class="card panel">
         <h3>This year vs last year <span class="count">${d.yoy.year} vs ${d.yoy.year-1}</span></h3>
         <div class="chart-sm"><canvas id="yoychart"></canvas></div>
@@ -4637,7 +4677,7 @@ function renderReports(d){
     </div>
     ${giftReportCard(r)}`;
   brandDraw();
-  drawYoY(d); drawPre(d); animateTiles();
+  drawChart(MONTHS.map((m,i)=>({label:m, val:d.yoy.cur[i]}))); drawYoY(d); drawPre(d); animateTiles();
 }
 function L_monthSummary(mk){
   const q=mk.split('-'), y=+q[0], m=+q[1]-1, pk=ym(new Date(y,m-1,1));
@@ -5316,6 +5356,7 @@ document.addEventListener('click', function(e){
     case 'recent-sales': state.recentN=25; recentSales(); break;
     case 'recent-more': recentMore(); break;
     case 'cal-day': calPick(el.dataset.d); break;
+    case 'cal-mark': calMark(el.dataset.d, el.dataset.t); break;
     case 'cal-move': calMove(Number(el.dataset.n)); break;
     case 'cal-today': state.cal=null; calDraw(); break;
     case 'brand-more': state.brandN=(state.brandN||8)+10; brandDraw(); break;
