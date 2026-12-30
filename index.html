@@ -400,8 +400,6 @@
   tbody tr:hover{background:var(--hover)}
   td.num, th.num{text-align:right}
   td.num, th.num{white-space:nowrap}
-  .lowstock td{background:var(--neg-soft)}
-  .lowstock:hover td{background:#f4ddda}
 
   .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:600; letter-spacing:.02em}
   .pill.pos{background:var(--pos-soft); color:var(--pos)}
@@ -1054,6 +1052,38 @@
   html[data-theme="carnival"] .dash-new{color:#fff; text-shadow:none; background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 52%), linear-gradient(135deg,#ff3347,#f4631a)}
   html[data-theme="carnival"] #view .view-head h2{background:linear-gradient(90deg,#1583f0,#7b2ff7,#e02a62); -webkit-background-clip:text; background-clip:text; color:transparent; display:inline-block}
 
+  /* ---------- order calendar, compact reports ---------- */
+  .dash-btns{display:flex; flex-direction:column; gap:10px; flex:none}
+  .d-side{display:grid; gap:16px; min-width:0}
+  .dash .d-row > *{min-width:0}
+  .chart-sm{position:relative; height:190px}
+  .cal-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px} .cal-top h3{margin:0}
+  .cal-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .cal-nav select{padding:7px 10px; font-size:14px}
+  .cal-nav .btn-icon{font-size:20px; line-height:1; min-width:38px; min-height:36px}
+  .cal-sum{margin-left:auto; font-size:13px; color:var(--d-muted)}
+  .cal-g{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+  .cal-w{margin-bottom:6px; font-size:11px; color:var(--d-muted); text-align:center}
+  .cal-d{height:50px; padding:4px; border-radius:12px; border:1px solid var(--d-line); background:transparent; color:var(--d-ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px}
+  .cal-d b{font-size:14px; line-height:1}
+  .cal-d i{font-style:normal; font-size:11px; line-height:1; font-weight:800; min-width:20px; padding:3px 6px; border-radius:99px; background:var(--gold); color:var(--card)}
+  .cal-d.has{background:color-mix(in srgb, var(--gold) 16%, transparent); border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
+  .cal-d.now{border:2px solid var(--gold)}
+  .cal-d.on{box-shadow:0 0 0 2px var(--d-ink)}
+  .cal-d:hover{filter:brightness(1.08)}
+  #cal-list{margin-top:14px; border-top:1px solid var(--d-line); padding-top:12px}
+  .cal-h, .cal-r{display:flex; justify-content:space-between; gap:12px} .cal-h span, .cal-s, .cal-none{font-size:13px; color:var(--d-muted)}
+  .cal-none{padding:10px 0}
+  .cal-o{padding:12px 0; border-bottom:1px solid var(--d-rowline); font-size:14px} .cal-o:last-child{border-bottom:0}
+  .inv-pf{color:var(--pos) !important; font-weight:700} .inv-pf.neg{color:var(--neg) !important}
+  .rep-h{font-size:16px; font-weight:900; text-transform:uppercase; margin:4px 0 12px}
+  #view .rgrid .rt th, #view .rgrid .rt td{padding:6px 7px; font-size:13px} #view .rgrid .rt th{font-size:10.5px}
+  @media screen{ #view .row2.rgrid{margin-bottom:16px} }
+  @media screen and (min-width:901px){
+    #view > .row2.rgrid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:0 24px}
+    #view .row2.rgrid > .card{padding:14px 16px; border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow)}
+  }
+
   @media print{
     body{background:#fff}
     #app,#setup,.mtopbar,.mbottom,#toast{display:none !important}
@@ -1106,7 +1136,6 @@
         <button class="install-btn" data-act="install" style="display:none">⤓ Install app</button>
         <button data-nav="settings">⚙ Settings</button>
         <button data-act="signout">⎋ Sign out</button>
-        <span id="side-meta"></span>
       </div>
     </aside>
     <main class="main"><div id="view"></div></main>
@@ -1175,7 +1204,6 @@ const KEY = {
   Suppliers:'ID', Expenses:'ID', Purchases:'PurchaseNo', PurchaseItems:'PurchaseNo',
   Returns:'ReturnNo', ReturnItems:'ReturnNo', Dues:'ID', Lots:'ID', GiftCards:'Code', Ads:'ID'
 };
-const LOW_STOCK = 1;
 const NUM_FIELDS = ['BuyPrice','SalePrice','Stock','Amount'];
 
 let DB = null;
@@ -1295,7 +1323,7 @@ function L_createSale(sale, items){
   let gift=null;
   if(sale.GiftCode){ gift=giftFind(sale.GiftCode); const er=giftCheck(gift, sale.CustomerID); if(er) throw new Error(er); }
   const invNo = nextNo('Sales','OG');
-  const now = new Date();
+  const now = sale.Date ? new Date(sale.Date) : new Date();
   let subtotal=0, profit=0;
   items.forEach(function(it){
     const qty=num(it.Qty), sp=num(it.SalePrice);
@@ -1314,7 +1342,7 @@ function L_createSale(sale, items){
     Subtotal:subtotal, Discount:discount, Delivery:delivery, Total:total, Profit:netProfit,
     Payment:sale.Payment||'Cash', Status:sale.Status||'Delivered', Note:sale.Note||'', By:meEmail(),
     GiftCode:gift?gift.Code:'', GiftPct:gift?num(gift.Pct):0,
-    Preorder:!!sale.Preorder, PreorderDate:sale.PreorderDate||'', FromAd:!!sale.FromAd,
+    Preorder:!!sale.Preorder, PreorderDate:sale.PreorderDate||'', ArrivedDate:sale.ArrivedDate||'', FromAd:!!sale.FromAd,
     DeliverAfter:sale.DeliverAfter||'', DeliverBy:deliverBy(now.toISOString(), sale.DeliverAfter||'') });
   items.forEach(function(it){
     DB.SaleItems.push({ InvoiceNo:invNo, ProductID:it.ProductID||'', ProductName:it.ProductName||'',
@@ -1373,9 +1401,9 @@ function L_returnItems(no, qty, opts){
     if(bal>0) DB.Dues.push({ ID:newId('D'), Date:sale.Date, InvoiceNo:no, CustomerID:sale.CustomerID||'', CustomerName:sale.CustomerName||'', Amount:bal, Paid:0, Balance:bal, Status:'Due', Note:'' });
   }
   const c=DB.Customers.find(function(x){ return String(x.ID)===String(sale.CustomerID); });
-  if(c){ const L=Array.isArray(c.ReturnLog)?c.ReturnLog.slice():[]; L.unshift({ d:dstr(new Date()), inv:no, items:back.join(', '), reason:String(opts.reason||''), whole:whole }); c.ReturnLog=L; }
+  if(c){ const L=Array.isArray(c.ReturnLog)?c.ReturnLog.slice():[]; L.unshift({ d:opts.date||dstr(new Date()), inv:no, items:back.join(', '), reason:String(opts.reason||''), whole:whole }); c.ReturnLog=L; }
   const ch=num(opts.charge);
-  if(ch>0) DB.Expenses.push({ ID:newId('E'), Date:dstr(new Date()), Category:'Delivery', Amount:ch, Note:'Return charge · '+no, CreatedAt:new Date().toISOString() });
+  if(ch>0) DB.Expenses.push({ ID:newId('E'), Date:opts.date||dstr(new Date()), Category:'Delivery', Amount:ch, Note:'Return charge · '+no, CreatedAt:new Date().toISOString() });
   return { returned:back, whole:whole, refund:refund };
 }
 /* a new shipment: each dress gets its real cost = website price + weight charge + other cost */
@@ -1467,6 +1495,7 @@ function L_updateSale(no, patch, edits, adds){
   if(patch.Preorder!==undefined) sale.Preorder=!!patch.Preorder;
   if(patch.FromAd!==undefined) sale.FromAd=!!patch.FromAd;
   if(patch.PreorderDate!==undefined) sale.PreorderDate=patch.PreorderDate||'';
+  if(patch.ArrivedDate!==undefined) sale.ArrivedDate=patch.ArrivedDate||'';
   if(patch.Status) sale.Status=patch.Status;
   if(patch.Note!==undefined) sale.Note=patch.Note||'';
   if(patch.DeliverAfter!==undefined){ sale.DeliverAfter=patch.DeliverAfter||''; }
@@ -1493,6 +1522,29 @@ function payInfo(){
   };
 }
 /* one summary line per customer for the Buyer directory */
+function todayY(){ return ymdLocal(new Date()); }
+function isoFromY(v){ if(!v || v===todayY()) return new Date().toISOString(); const q=v.split('-'); return new Date(+q[0],+q[1]-1,+q[2],12,0,0).toISOString(); }
+function ymdDays(a,b){ const t=v=>{ const q=String(v).slice(0,10).split('-'); return Date.UTC(+q[0],+q[1]-1,+q[2]); }; return Math.round((t(b)-t(a))/86400000); }
+/* pre-order: how long the dress took (order date -> arrived date), or how long it has been waiting */
+function preChip(s){
+  if(!s || !s.Preorder || !s.Date) return '';
+  if(s.ArrivedDate) return '<span class="pill pos">📦 Arrived '+fdate(s.ArrivedDate)+' · '+ymdDays(dstr(s.Date),s.ArrivedDate)+' days</span>';
+  if((s.Status||'Delivered')==='Pending') return '<span class="pill amber">⏳ '+Math.max(0,ymdDays(dstr(s.Date),todayY()))+' days waiting</span>';
+  return '';
+}
+function preTimeCard(){
+  const done=DB.Sales.filter(x=>x.Preorder&&x.Date&&x.ArrivedDate), by={}; let sum=0;
+  done.forEach(x=>{ const n=ymdDays(dstr(x.Date),x.ArrivedDate); sum+=n;
+    DB.SaleItems.filter(i=>String(i.InvoiceNo)===String(x.InvoiceNo)).forEach(i=>{ const k=i.ProductName||'—', o=by[k]=by[k]||{name:k,n:0,sum:0,min:n,max:n}; o.n++; o.sum+=n; o.min=Math.min(o.min,n); o.max=Math.max(o.max,n); }); });
+  const rows=Object.keys(by).map(k=>by[k]).sort((a,b)=>b.sum/b.n-a.sum/a.n).map(o=>`<tr><td><strong>${esc(o.name)}</strong></td><td class="num tnum">${o.n}</td><td class="num tnum">${Math.round(o.sum/o.n)} days</td><td class="num tnum">${o.min===o.max?o.min:o.min+' – '+o.max}</td></tr>`).join('')
+    || '<tr><td colspan="4" class="empty">Add the arrived date in a pre-order (Edit) to see this.</td></tr>';
+  const wait=DB.Sales.filter(x=>x.Preorder&&x.Date&&!x.ArrivedDate&&(x.Status||'Delivered')==='Pending').sort((a,b)=>String(a.Date).localeCompare(String(b.Date)));
+  const wrows=wait.map(x=>`<tr><td><strong>${esc(x.CustomerName||'Walk-in')}</strong><div style="font-size:12px">${saleItemsText(x.InvoiceNo)}</div></td><td class="num">${fdate(x.Date)}</td><td class="num tnum">${Math.max(0,ymdDays(dstr(x.Date),todayY()))} days</td><td class="num"><button class="btn-icon" data-act="sale-edit" data-inv="${esc(x.InvoiceNo)}" data-from="">Edit</button></td></tr>`).join('');
+  return `<div class="card panel"><h3>📦 Pre-order delivery time <span class="count">all time</span></h3>
+    <p style="margin:0 0 10px">${done.length?'Average <strong>'+Math.round(sum/done.length)+' days</strong> · '+done.length+' order(s)':'No arrived pre-order yet.'}</p>
+    <div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt"><thead><tr><th>Dress</th><th class="num">Orders</th><th class="num">Average</th><th class="num">Days</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    ${wait.length?`<div class="card panel"><h3>⏳ Still waiting <span class="count">${wait.length}</span></h3><div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt"><thead><tr><th>Customer / dress</th><th class="num">Ordered</th><th class="num">Waiting</th><th></th></tr></thead><tbody>${wrows}</tbody></table></div></div>`:''}`;
+}
 const DELIVER_OPTS=[['','— (none)'],['3 days','3 days'],['1 week','1 week'],['2 weeks','2 weeks'],['3 weeks','3 weeks'],['1 month','1 month']];
 function deliverDays(l){ return ({'3 days':3,'1 week':7,'2 weeks':14,'3 weeks':21,'1 month':30})[l]||0; }
 function ymdLocal(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
@@ -1634,13 +1686,12 @@ function L_dashboard(){
   let outstandingDue=0; dues.forEach(function(x){ outstandingDue+=num(x.Balance); });
   const totalStock=products.reduce(function(s,p){ return s+num(p.Stock); },0);
   const recent=readAll('Sales').sort(function(a,b){ return new Date(b.Date)-new Date(a.Date); }).slice(0,8);
-  const low=readAll('Products').filter(function(p){ return num(p.Stock)<=LOW_STOCK; });
   return {
     today:{ sales:tSales-tRet, profit:tProfit-tRetProfit, orders:tOrders, returns:tRet },
     allTime:{ sales:allSales-allRet, profit:allProfit-allRetProfit, orders:sales.length, returns:allRet },
     outstandingDue:outstandingDue, totalStock:totalStock, monthProfit:monProfit, prevMonthProfit:prevMonProfit, preMonth:preMonth,
     year:yr, monthly:monthly, recent:recent,
-    lowStock:low, productCount:products.length, customerCount:DB.Customers.length
+    productCount:products.length, customerCount:DB.Customers.length
   };
 }
 
@@ -1749,10 +1800,10 @@ function L_createReturn(ret, items){
 }
 function L_listReturns(){ return readAll('Returns').sort(function(a,b){ return new Date(b.Date)-new Date(a.Date); }); }
 function L_listDues(){ return readAll('Dues').filter(function(d){ return num(d.Balance)>0; }).sort(function(a,b){ return new Date(b.Date)-new Date(a.Date); }); }
-function L_payDue(id, amount){
+function L_payDue(id, amount, date){
   const i=rowIndex('Dues',id); if(i<0) return {error:'not found'};
   const row=DB.Dues[i]; const amt=num(row.Amount); const paidNow=num(row.Paid)+num(amount); const bal=amt-paidNow;
-  row.Paid=paidNow; row.Balance=bal; row.Status=(bal<=0?'Paid':'Due'); return { paid:paidNow, balance:bal };
+  row.PayLog=(Array.isArray(row.PayLog)?row.PayLog:[]).concat({ d:date||todayY(), a:num(amount) }); row.LastPaid=date||todayY(); row.Paid=paidNow; row.Balance=bal; row.Status=(bal<=0?'Paid':'Due'); return { paid:paidNow, balance:bal };
 }
 
 /* ---------- dispatcher (same interface the UI already uses) ---------- */
@@ -1818,7 +1869,7 @@ async function api(action, p){
     case 'createReturn':    out=L_createReturn(p.ret, p.items); break;
     case 'listReturns':     out=L_listReturns(); break;
     case 'listDues':        out=L_listDues(); break;
-    case 'payDue':          out=L_payDue(p.id, p.amount); break;
+    case 'payDue':          out=L_payDue(p.id, p.amount, p.date); break;
     default: throw new Error('Unknown action: '+action);
   }
   if(MUTATIONS.indexOf(action)>-1){ await persist(); logAct(action, p, out, pre); }
@@ -1892,7 +1943,7 @@ function logDesc(a, p, out, pre){
     case 'deleteExpense': return 'Expense deleted · '+pre;
     case 'createPurchase': return 'Purchase '+out.purchaseNo+' · '+tk(out.total);
     case 'updatePurchasePayment': return 'Purchase payment '+p.purchaseNo+' · '+tk(p.paid);
-    case 'payDue': return 'Due received · '+tk(p.amount);
+    case 'payDue': return 'Due received · '+tk(p.amount)+(p.date?' · '+p.date:'');
     case 'saveShipment': return 'New chalan · '+out.added+' new dress, '+out.updated+' restocked';
     case 'renameAttr': return p.field+': "'+p.from+'" → "'+(p.to||'(faka)')+'"';
     case 'saveSupplier': return 'Supplier · '+((p.item&&p.item.Name)||'');
@@ -2261,37 +2312,9 @@ async function viewDashboard(){
   loadingView('Loading dashboard…');
   let d;
   try{ d=await api('dashboard'); }catch(e){ if(e.message!=='AUTH') $('#view').innerHTML='<div class="empty"><div class="big">Could not load</div>'+esc(e.message)+'</div>'; return; }
-  $('#side-meta').textContent=d.productCount+' products · '+d.customerCount+' buyers';
 
   const months=[]; const now=new Date(); const yr=d.year||now.getFullYear();
   for(let m=0;m<12;m++){ const key=yr+'-'+('0'+(m+1)).slice(-2); months.push({label:MONTHS[m], val:d.monthly[key]||0}); }
-
-  const _dm=custDressMap();
-  const custCell=s=>{ const dm=_dm[String(s.CustomerID||'')], tr=custTier(dm?dm.total:0), nm=esc(s.CustomerName||'Walk-in');
-    const cu=DB.Customers.find(x=>String(x.ID)===String(s.CustomerID||'')), rn=cu&&Array.isArray(cu.ReturnLog)?cu.ReturnLog.length:0;
-    const rt=rn?' <span class="pill ret" title="returned '+rn+'">↩'+(rn>1?rn:'')+'</span>':'';
-    return (tr?`<span class="rc-name" style="background:${tierBg(tr)}" title="${dm.total} dresses">${nm} · ${dm.total}</span>`:nm)+rt; };
-  const homeRow=s=>`
-    <tr>
-      <td>${esc(s.InvoiceNo)}<div style="font-size:12px;min-width:110px">${saleItemsText(s.InvoiceNo)}</div>${(s.Preorder||delChip(s))?'<div class="chips" style="margin-top:3px">'+(s.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার'+(s.Status==='Pending'?' · Pending':'')+'</span>':'')+delChip(s)+'</div>':''}${s.Note?'<div style="margin-top:3px;font-size:11.5px;color:var(--muted)">📝 '+esc(s.Note)+'</div>':''}</td>
-      <td>${custCell(s)}</td>
-      <td>${fdate(s.Date)}${s.By?'<div style="font-size:11px;color:var(--d-muted)">by '+esc(userName(s.By))+'</div>':''}</td>
-      <td class="num tnum">${tk(saleNet(s))}</td>
-      <td class="num tnum pos">${tk(s.Profit)}</td>
-      <td class="num" style="white-space:nowrap"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
-        <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="dash">Edit</button>
-        ${returnBtn(s.InvoiceNo,'dash')}</td>
-    </tr>`;
-  const homeAll=salesNewest(), homeN=state.homeN||8;
-  const recent=homeAll.slice(0,homeN).map(homeRow).join('') || `<tr><td colspan="6" class="empty">No sales yet — record your first one from “New sale”.</td></tr>`;
-  state.homeMore=function(){
-    const all=salesNewest(); state.homeN=(state.homeN||8)+25;
-    $('#home-body').innerHTML=all.slice(0,state.homeN).map(homeRow).join('');
-    $('#home-more').innerHTML=loadMoreHtml(state.homeN, all.length, 'home-more');
-  };
-
-  const low=(d.lowStock||[]).map(p=>`<span class="low-chip">${esc(p.Name)} · ${Number(p.Stock)} left</span>`).join('')
-    || '<span class="low-ok">Everything is well stocked. ✦</span>';
 
   const greet=(()=>{ const h=new Date().getHours(); return h<12?'Good morning':h<17?'Good afternoon':'Good evening'; })();
   const dateStr=(()=>{ const n=new Date(); return n.getDate()+' '+MONTHS[n.getMonth()]+', '+n.getFullYear(); })();
@@ -2305,7 +2328,8 @@ async function viewDashboard(){
           <h1 class="dash-title">${greet} ✦</h1>
           <div class="dash-date">Here's your shop today — ${dateStr}</div>
         </div>
-        <button class="dash-new" data-nav="sales">＋ New sale</button>
+        <div class="dash-btns"><button class="dash-new" data-nav="sales">＋ New sale</button>
+          <button class="dash-new" data-act="recent-sales">🧾 Recent orders</button></div>
       </div>
 
       ${backupBanner()}
@@ -2354,23 +2378,18 @@ async function viewDashboard(){
       </div>
 
       <div class="d-row">
-        <div class="d-card">
-          <h3>Monthly sales <span class="yr">${yr}</span></h3>
-          <canvas id="mchart" height="150"></canvas>
+        <div class="d-card" id="cal-card">${calHtml()}</div>
+        <div class="d-side">
+          <div class="d-card">
+            <h3>Total stock</h3>
+            <div style="font-size:46px; font-weight:900; color:var(--j-emerald1); line-height:1; margin-bottom:10px">${d.totalStock||0}</div>
+            <div style="font-size:13px; color:var(--d-muted)">${d.productCount} ধরনের পণ্য</div>
+          </div>
+          <div class="d-card">
+            <h3>Monthly sales <span class="yr">${yr}</span></h3>
+            <div class="chart-sm"><canvas id="mchart"></canvas></div>
+          </div>
         </div>
-        <div class="d-card">
-          <h3>Total stock</h3>
-          <div style="font-size:46px; font-weight:900; color:var(--j-emerald1); line-height:1; margin-bottom:10px">${d.totalStock||0}</div>
-          <div style="font-size:13px; color:var(--d-muted)">${d.productCount} ধরনের পণ্য${d.lowStock&&d.lowStock.length?' · <span style="color:var(--d-warn)">'+d.lowStock.length+' low (≤1)</span>':' · সব ঠিকঠাক ✦'}</div>
-        </div>
-      </div>
-
-      <div class="d-card" style="margin-top:16px">
-        <h3>Recent orders</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th class="num">Total</th><th class="num">Profit</th><th class="num"></th></tr></thead>
-          <tbody id="home-body">${recent}</tbody></table></div>
-        <div id="home-more" style="text-align:center;margin-top:12px">${loadMoreHtml(homeN, homeAll.length, 'home-more')}</div>
       </div>
     </div>`;
 
@@ -2378,6 +2397,45 @@ async function viewDashboard(){
   drawChart(months);
   const gi=$('#gs-input'); if(gi){ let gt; gi.oninput=()=>{ clearTimeout(gt); gt=setTimeout(()=>globalSearch(gi.value),120); }; }
 }
+
+/* ===================== ORDER CALENDAR (dashboard) ===================== */
+function calState(){ if(!state.cal){ const n=new Date(); state.cal={ y:n.getFullYear(), m:n.getMonth(), d:todayY() }; } return state.cal; }
+function calHtml(){
+  const c=calState(), pre=c.y+'-'+p2(c.m+1), by={}, now=todayY(); let n=0, sum=0, first=new Date().getFullYear();
+  DB.Sales.forEach(s=>{ if(!s.Date) return; const k=dstr(s.Date), y=+k.slice(0,4); if(y<first) first=y;
+    if(k.slice(0,7)===pre){ by[k]=(by[k]||0)+1; n++; sum+=saleNet(s); } });
+  first=Math.min(first,c.y); const last=Math.max(new Date().getFullYear()+1,c.y);
+  const years=[]; for(let y=first;y<=last;y++) years.push(y);
+  const lead=new Date(c.y,c.m,1).getDay(), days=new Date(c.y,c.m+1,0).getDate(); let cells='';
+  for(let i=0;i<lead;i++) cells+='<span></span>';
+  for(let i=1;i<=days;i++){ const k=pre+'-'+p2(i), q=by[k]||0;
+    cells+=`<button type="button" class="cal-d${q?' has':''}${k===now?' now':''}${k===c.d?' on':''}" data-act="cal-day" data-d="${k}" aria-label="${fdate(k+'T12:00:00')}, ${q} orders"><b>${i}</b>${q?`<i>${q}</i>`:''}</button>`; }
+  return `<div class="cal-top"><h3>📅 Order calendar</h3><button type="button" class="btn btn-ghost btn-sm" data-act="cal-today">Today</button></div>
+    <div class="cal-nav"><button type="button" class="btn-icon" data-act="cal-move" data-n="-1" aria-label="Previous month">‹</button>
+      <select id="cal-m" aria-label="Month">${MONTHS.map((x,i)=>`<option value="${i}" ${i===c.m?'selected':''}>${x}</option>`).join('')}</select>
+      <select id="cal-y" aria-label="Year">${years.map(y=>`<option ${y===c.y?'selected':''}>${y}</option>`).join('')}</select>
+      <button type="button" class="btn-icon" data-act="cal-move" data-n="1" aria-label="Next month">›</button>
+      <span class="cal-sum">${n} order(s) · ${tk(sum)}</span></div>
+    <div class="cal-g cal-w">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<span>'+x+'</span>').join('')}</div>
+    <div class="cal-g">${cells}</div>
+    <div id="cal-list">${calDayHtml(c.d)}</div>`;
+}
+function calDayHtml(k){
+  if(!k) return '<div class="cal-none">Tap a date to see its orders.</div>';
+  const L=salesNewest().filter(s=>s.Date&&dstr(s.Date)===k);
+  const head=`<div class="cal-h"><strong>${fdate(k+'T12:00:00')}</strong><span>${L.length} order(s)${L.length?' · '+tk(L.reduce((a,s)=>a+saleNet(s),0)):''}</span></div>`;
+  if(!L.length) return head+'<div class="cal-none">No orders on this date.</div>';
+  return head+L.map(s=>`<div class="cal-o"><div class="cal-r"><div><strong>${esc(s.CustomerName||'Walk-in')}</strong><div class="cal-s">${esc(s.InvoiceNo)} · ${esc(s.Status||'Delivered')}</div></div><strong class="tnum">${tk(saleNet(s))}</strong></div>
+      ${DB.SaleItems.filter(i=>String(i.InvoiceNo)===String(s.InvoiceNo)).map(i=>'<div class="hitem">'+thumbHtml(findProduct(i.ProductID),'hist')+'<span>'+esc(i.ProductName)+(num(i.Qty)>1?' ×'+num(i.Qty):'')+'</span></div>').join('')}
+      <div class="chips" style="margin-top:4px">${s.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার</span>':''}${delChip(s)}${preChip(s)}</div>
+      <div style="margin-top:8px"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
+        <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="dash">Edit</button> ${returnBtn(s.InvoiceNo,'dash')}</div></div>`).join('');
+}
+function calDraw(){ const b=$('#cal-card'); if(b) b.innerHTML=calHtml(); }
+function calGo(y,m){ const d=new Date(y,m,1), c=calState(); c.y=d.getFullYear(); c.m=d.getMonth(); const t=todayY(); c.d=t.slice(0,7)===c.y+'-'+p2(c.m+1)?t:''; calDraw(); }
+function calMove(n){ const c=calState(); calGo(c.y,c.m+n); }
+function calPick(k){ calState().d=k; calDraw(); const l=$('#cal-list'); if(l) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+document.addEventListener('change',function(e){ const id=e.target&&e.target.id; if(id==='cal-m'||id==='cal-y') calGo(Number($('#cal-y').value),Number($('#cal-m').value)); });
 
 /* ===================== SEARCH (dashboard) ===================== */
 function gsNorm(v){ return String(v==null?'':v).toLowerCase().replace(/[০-৯]/g,function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); }
@@ -2413,7 +2471,7 @@ function globalSearch(q){
       <div class="acts"><button class="btn-icon" data-act="product-edit" data-id="${esc(p.ID)}">Edit</button></div></div>`; }).join('');
   if(sa.length) h+='<div class="gs-h">Invoices</div>'+sa.map(function(x){ const pyi=pi(x); return `<div class="gs-row"><div><strong>${esc(x.InvoiceNo)}</strong>
       <span class="sub"> · ${esc(x.CustomerName||'Walk-in')} · ${fdate(x.Date)} · ${tk(saleNet(x))}</span>
-      <div class="chips" style="margin-top:5px">${x.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার</span>':''}<span class="pill ${(x.Status||'Delivered')==='Pending'?'amber':'pos'}">${esc(x.Status||'Delivered')}</span>${payChip(pyi.state,pyi.due)}${delChip(x)}</div>${x.Note?'<div class="sub" style="margin-top:4px">📝 '+esc(x.Note)+'</div>':''}</div>
+      <div class="chips" style="margin-top:5px">${x.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার</span>':''}<span class="pill ${(x.Status||'Delivered')==='Pending'?'amber':'pos'}">${esc(x.Status||'Delivered')}</span>${payChip(pyi.state,pyi.due)}${delChip(x)}${preChip(x)}</div>${x.Note?'<div class="sub" style="margin-top:4px">📝 '+esc(x.Note)+'</div>':''}</div>
       <div class="acts"><button class="btn-icon" data-act="sale-view" data-inv="${esc(x.InvoiceNo)}">View</button>
       <button class="btn-icon" data-act="sale-edit" data-inv="${esc(x.InvoiceNo)}" data-from="dash">Edit</button></div></div>`; }).join('');
   box.innerHTML = h || '<div class="gs-none">Nothing found — try different words.</div>';
@@ -2448,7 +2506,7 @@ function drawChart(months){
     type:'bar',
     data:{ labels:months.map(m=>m.label),
       datasets:[{ data:months.map(m=>m.val), backgroundColor:grad, hoverBackgroundColor:'#ffd27a', borderRadius:7, maxBarThickness:34 }]},
-    options:{ animation:{duration:800}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>tk(c.raw)}}},
+    options:{ maintainAspectRatio:false, animation:{duration:800}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>tk(c.raw)}}},
       scales:{ y:{ticks:{callback:v=>v>=1000?(v/1000)+'k':v, color:mut}, grid:{color:grid}},
                x:{ticks:{color:mut}, grid:{display:false}} } }
   });
@@ -2561,9 +2619,8 @@ function renderInventory(q, only){
   const rows=list.map(p=>{
     let head='';
     if(grpF){ const g=String(p[grpF]||''); if(g!==lastG){ lastG=g; head=`<tr class="inv-grp"><td colspan="7">${g?esc(g):'No '+grpF.toLowerCase()}<span>· ${grpCount[g]} item</span></td></tr>`; } }
-    const low=Number(p.Stock)<=1;
-    const out=Number(p.Stock)<=0;
-    return head+`<tr class="${low?'lowstock':''}">
+    const out=Number(p.Stock)<=0, pf=num(p.SalePrice)-num(p.BuyPrice);
+    return head+`<tr>
       <td><div style="display:flex; align-items:center; gap:10px">${thumbHtml(p)}<div style="min-width:0"><strong>${esc(p.Name)}</strong>
         <div class="chips" style="margin-top:3px">${p.Brand?'<span class="pill brand">'+esc(p.Brand)+'</span>':''}${p.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার</span>':''}${p.Defect?'<span class="pill defect">⚠️ Defect</span>':''}${p.Stitch?'<span class="pill st">'+stitchLabel(p.Stitch)+'</span>':''}</div>
         ${p.Stitch==='Stitched'&&p.Size?'<div style="font-size:12px;color:#0f766e;margin-top:3px">Size: '+esc(p.Size)+'</div>':''}
@@ -2572,8 +2629,8 @@ function renderInventory(q, only){
       <td class="c-det"><div>${esc([p.Category,p.Type].filter(Boolean).join(' · '))}</div>${p.WeightG?'<div style="font-size:12px;color:var(--muted)">⚖️ '+num(p.WeightG)+'g · ship '+tk(p.WeightCharge)+'</div>':''}${p.Dupatta?'<div style="font-size:12px;color:var(--muted)">Dupatta: '+esc(p.Dupatta)+'</div>':''}</td>
       <td class="c-sku">${esc(p.SKU||'')}</td>
       <td class="num tnum c-buy">${tk(p.BuyPrice)}</td>
-      <td class="num tnum">${tk(p.SalePrice)}<div class="inv-sub">Buy ${tk(p.BuyPrice)}</div></td>
-      <td class="num tnum">${Number(p.Stock)}${out?'<div><span class="pill warn">sold out</span></div>':(low?'<div><span class="pill warn">low</span></div>':'')}</td>
+      <td class="num tnum">${tk(p.SalePrice)}<div class="inv-sub">Buy ${tk(p.BuyPrice)}</div>${num(p.BuyPrice)>0?`<div class="inv-sub inv-pf ${pf<0?'neg':''}">Profit ${tk(pf)}</div>`:''}</td>
+      <td class="num tnum">${Number(p.Stock)}${out?'<div><span class="pill warn">sold out</span></div>':''}</td>
       <td class="num" style="white-space:nowrap">
         <button class="btn-icon" data-act="product-edit" data-id="${esc(p.ID)}">Edit</button>
         <button class="btn-icon" data-act="product-del" data-id="${esc(p.ID)}">✕</button></td>
@@ -2977,10 +3034,10 @@ async function exportAllExcel(){
     DB.Customers.forEach(c=>{ cust[String(c.ID)]=c; }); DB.Products.forEach(p=>{ prod[String(p.ID)]=p; });
     const add=(name, head, rows)=>{ const ws=X.utils.aoa_to_sheet([head].concat(rows)); ws['!cols']=head.map(h=>({wch:Math.max(10,String(h).length+2)})); X.utils.book_append_sheet(wb, ws, name); };
     const sales=DB.Sales.slice().sort((a,b)=>String(a.Date).localeCompare(String(b.Date)));
-    add('Sales',['Invoice','Date','Customer','Mobile','Subtotal','Discount','Delivery (invoice only)','Total','Profit','Payment','Status','Pre-order','Pre-order date','Delivery after','Paid status','Due','Note'],
+    add('Sales',['Invoice','Date','Customer','Mobile','Subtotal','Discount','Delivery (invoice only)','Total','Profit','Payment','Status','Pre-order','Pre-order date','Arrived date','Days taken','Delivery after','Paid status','Due','Note'],
       sales.map(x=>{ const c=cust[String(x.CustomerID)]||{}, p=pi(x); sDate[String(x.InvoiceNo)]=x.Date; sCust[String(x.InvoiceNo)]=x.CustomerName||'';
         return [x.InvoiceNo, x.Date?dstr(x.Date):'', x.CustomerName||'Walk-in', c.Phone||'', num(x.Subtotal), num(x.Discount), num(x.Delivery), saleNet(x), num(x.Profit),
-          x.Payment||'', x.Status||'Delivered', x.Preorder?'Yes':'', x.PreorderDate||'', x.DeliverAfter||'', p.state, Math.round(p.due), x.Note||'']; }));
+          x.Payment||'', x.Status||'Delivered', x.Preorder?'Yes':'', x.PreorderDate||'', x.ArrivedDate||'', (x.ArrivedDate&&x.Date)?ymdDays(dstr(x.Date),x.ArrivedDate):'', x.DeliverAfter||'', p.state, Math.round(p.due), x.Note||'']; }));
     add('Sale items',['Invoice','Date','Customer','Product','Brand','Category','Type','Stitched/Unstitched','Size','Qty','Sale price','Buy price','Line total','Line profit'],
       DB.SaleItems.map(i=>{ const p=prod[String(i.ProductID)]||{}, d=sDate[String(i.InvoiceNo)];
         return [i.InvoiceNo, d?dstr(d):'', sCust[String(i.InvoiceNo)]||'', i.ProductName||'', p.Brand||'', p.Category||'', p.Type||'', i.Stitch||'', i.Size||'',
@@ -3394,13 +3451,14 @@ async function loadDues(){
 function duePayForm(id,bal,name){
   openModal(`<div class="modal-head"><h3>Receive payment</h3><button class="x" data-act="modal-close">×</button></div>
     <div class="modal-body"><p style="margin:0 0 12px">${esc(name)} · balance <strong>${tk(bal)}</strong></p>
-      <div class="field"><label>Amount received (৳)</label><input id="due-amt" type="number" value="${bal}"></div></div>
+      <div class="field"><label>Amount received (৳)</label><input id="due-amt" type="number" value="${bal}"></div>
+      <div class="field"><label>📅 Date received</label><input id="due-date" type="date" value="${todayY()}" max="${todayY()}"></div></div>
     <div class="modal-foot"><button class="btn btn-ghost" data-act="modal-close">Cancel</button>
       <button class="btn btn-gold" data-act="due-pay-save" data-id="${esc(id)}">Save</button></div>`);
 }
 async function savePayDue(id){
   const amt=Number($('#due-amt').value)||0; if(amt<=0){ toast('Enter amount','err'); return; }
-  try{ await api('payDue',{id, amount:amt}); closeModal(); toast('Payment received','ok'); loadDues(); }
+  try{ await api('payDue',{id, amount:amt, date:$('#due-date').value||todayY()}); closeModal(); toast('Payment received','ok'); loadDues(); }
   catch(e){ toast(e.message,'err'); }
 }
 /* ---------- gift card UI ---------- */
@@ -3668,7 +3726,7 @@ async function customerHistory(id){
     const h=await api('customerHistory',{id});
     const rows=(h.sales||[]).map(s=>`<tr><td>${esc(s.InvoiceNo)}
           <div class="chips" style="margin-top:4px">${s.Preorder?'<span class="pill pre">✅ প্রি-অর্ডার'+(s.PreorderDate?' · '+fdate(s.PreorderDate):'')+'</span>':''}
-            <span class="pill ${(s.Status||'Delivered')==='Pending'?'amber':'pos'}">${esc(s.Status||'Delivered')}</span>${payChip(s.PayState, s.DueAmt)}${delChip(s)}</div>${s.Note?'<div style="margin-top:4px;font-size:12px;color:var(--muted)">📝 '+esc(s.Note)+'</div>':''}</td>
+            <span class="pill ${(s.Status||'Delivered')==='Pending'?'amber':'pos'}">${esc(s.Status||'Delivered')}</span>${payChip(s.PayState, s.DueAmt)}${delChip(s)}${preChip(s)}</div>${s.Note?'<div style="margin-top:4px;font-size:12px;color:var(--muted)">📝 '+esc(s.Note)+'</div>':''}</td>
         <td>${fdate(s.Date)}${s.By?'<div style="font-size:11px;color:var(--muted)">by '+esc(userName(s.By))+'</div>':''}</td><td class="num tnum">${tk(saleNet(s))}</td>
         <td class="num" style="white-space:nowrap"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
           <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="hist" data-cid="${esc(id)}">Edit</button></td></tr><tr><td colspan="4" style="padding-top:0">${(()=>{ const its=DB.SaleItems.filter(x=>String(x.InvoiceNo)===String(s.InvoiceNo)); return its.length?'<div style="font-size:12.5px">'+its.map(x=>'<div class="hitem">'+thumbHtml(findProduct(x.ProductID),'hist')+'<div>'+esc(x.ProductName)+(num(x.Qty)>1?' ×'+num(x.Qty):'')+(itemTag(x)?' <span class="pill st" style="font-size:10.5px;padding:1px 7px">'+esc(itemTag(x))+'</span>':'')+'</div></div>').join('')+'</div>':''; })()}</td></tr>`).join('')
@@ -3717,7 +3775,7 @@ async function saleEditForm(inv, from, cid){
       <div class="modal-body">
         <div class="field"><label>Customer</label><select id="se-cust"><option value="">Walk-in customer</option>${copts}</select></div>
         <div class="grid2">
-          <div class="field"><label>Date</label><input id="se-date" type="date" value="${dstr(sl.Date)}"></div>
+          <div class="field"><label>📅 Order date</label><input id="se-date" type="date" value="${dstr(sl.Date)}"></div>
           <div class="field"><label>Payment</label><select id="se-pay">${['Cash','bKash','Nagad','Bank'].map(x=>`<option ${sl.Payment===x?'selected':''}>${x}</option>`).join('')}</select></div>
         </div>
         <div class="table-wrap" style="margin-bottom:12px"><table class="se-tbl"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Sale ৳</th><th class="num">Buy ৳</th></tr></thead><tbody id="se-lines">${lines}</tbody></table></div>
@@ -3734,6 +3792,7 @@ async function saleEditForm(inv, from, cid){
           <div class="field"><label>Order status</label><select id="se-status">${['Delivered','Pending'].map(x=>`<option ${(sl.Status||'Delivered')===x?'selected':''}>${x}</option>`).join('')}</select></div>
           <div class="field"><label>Expected date (pre-order)</label><input id="se-predate" type="date" value="${esc(sl.PreorderDate||'')}"></div>
         </div>
+        <div class="field"><label>📦 Arrived date (when the pre-order dress came)</label><input id="se-arrived" type="date" value="${esc(sl.ArrivedDate||'')}"></div>
         <div class="grid2">
           <div class="field"><label>Delivery after</label><select id="se-delafter">${delOptsHtml(sl.DeliverAfter)}</select></div>
           <div class="field"><label>Received so far ৳ (without delivery)</label><input id="se-recv" type="number" value="${r.received}"></div>
@@ -3782,6 +3841,7 @@ async function afterSaleChange(){
   if(state.view==='customers') renderCustomers('');
   else if(state.view==='dashboard') viewDashboard();
   else if(state.view==='inventory') viewInventory();
+  else if(state.view==='reports') viewReports();
   else if(state.view==='sales'){ state.products=await api('listProducts'); renderProductList($('#pos-search')?$('#pos-search').value:''); }
 }
 function seAddLine(){
@@ -3805,6 +3865,7 @@ function returnForm(inv){
     <div class="modal-body">
       <p style="margin:0 0 12px;font-size:13.5px">${esc(r.sale.CustomerName||'Walk-in')} · ${fdate(r.sale.Date)} · ${tk(saleNet(r.sale))}</p>
       <div class="table-wrap" style="margin-bottom:12px"><table class="se-tbl"><thead><tr><th>Dress</th><th class="num">Bought</th><th class="num">Return</th><th class="num">Defect?</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="field"><label>📅 Return date</label><input id="rt-date" type="date" value="${todayY()}" max="${todayY()}"></div>
       <div class="field"><label>Reason (optional)</label><input id="rt-reason" placeholder="e.g. parcel refused / wrong size / didn't like the colour"></div>
       <div class="field"><label>Courier return charge ৳ (optional — goes to Expenses)</label><input id="rt-charge" type="number" min="0" placeholder="0"></div>
       <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.6">Dresses go back to stock and come off the order (the change stays in that order's month). Returning every dress removes the whole order.${c?' '+esc(c.Name)+' gets a red "↩ Returned" mark.':''}</p>
@@ -3818,7 +3879,7 @@ async function doReturn(inv){
   document.querySelectorAll('.rt-d').forEach(d=>{ if(d.checked) defect[d.dataset.k]=true; });
   if(!n){ toast('Enter how many dresses came back','err'); return; }
   try{
-    const r=await api('returnItems',{invoiceNo:inv, qty, opts:{ reason:$('#rt-reason').value.trim(), charge:Number($('#rt-charge').value)||0, defect }});
+    const r=await api('returnItems',{invoiceNo:inv, qty, opts:{ date:$('#rt-date').value||todayY(), reason:$('#rt-reason').value.trim(), charge:Number($('#rt-charge').value)||0, defect }});
     if(r&&r.error){ toast(r.error,'err'); return; }
     closeModal(); toast((r.whole?'Whole order ':'')+'Returned · '+n+' dress back in stock'+(r.refund>0?' · refund '+tk(r.refund)+' to the customer':'')+' ✦','ok'); afterSaleChange();
   }catch(e){ toast(e.message,'err'); }
@@ -3834,7 +3895,7 @@ function returnBtn(no, from){ return `<button class="btn-icon" style="color:#c62
 function loadMoreHtml(shown, total, act){ return total>shown ? `<button class="btn btn-ghost btn-sm" data-act="${act}">Load more (${total-shown} left)</button>` : ''; }
 function recentRows(L){
   return L.map(s=>`<tr><td><strong>${esc(s.InvoiceNo)}</strong>${s.FromAd?' <span title="Came from a Facebook ad">📣</span>':''}<div style="font-size:12px;color:var(--muted)">${esc(s.CustomerName||'Walk-in')} · ${fdate(s.Date)}</div>
-      <div style="font-size:12px">${saleItemsText(s.InvoiceNo)}</div></td>
+      <div style="font-size:12px">${saleItemsText(s.InvoiceNo)}</div>${preChip(s)}</td>
       <td class="num tnum">${tk(saleNet(s))}</td>
       <td class="num" style="white-space:nowrap"><button class="btn-icon" data-act="sale-view" data-inv="${esc(s.InvoiceNo)}">View</button>
         <button class="btn-icon" data-act="sale-edit" data-inv="${esc(s.InvoiceNo)}" data-from="recent">Edit</button>
@@ -3856,7 +3917,14 @@ function recentSales(){
     <div class="modal-foot"><button class="btn btn-ghost" data-act="modal-close">Close</button></div>`);
   $('#modal').classList.add('wide');
 }
+document.addEventListener('change', function(e){
+  if(!e.target || e.target.id!=='se-status') return;
+  const a=$('#se-arrived'), p=$('#se-pre');
+  if(a && p && p.checked && !a.value && e.target.value==='Delivered') a.value=todayY();
+});
 async function saveSaleEdit(inv){
+  const od=$('#se-date').value, ar=$('#se-arrived').value;
+  if(ar && od && ar<od){ toast('Arrived date is before the order date','err'); return; }
   const t=saleEditRead();
   if(!t.kept){ toast('At least one item must stay (qty 1 or more)','err'); return; }
   if(t.net<0){ toast('Discount is more than the subtotal','err'); return; }
@@ -3864,7 +3932,7 @@ async function saveSaleEdit(inv){
   const cu=(await api('listCustomers')).find(c=>String(c.ID)===String(cid));
   const patch={ CustomerID:cid, CustomerName:cu?cu.Name:'', Date:$('#se-date').value, Payment:$('#se-pay').value,
     Discount:t.disc, Delivery:t.deliv, Received:t.recv,
-    Preorder:$('#se-pre').checked, FromAd:$('#se-ad').checked, PreorderDate:$('#se-predate').value, Status:$('#se-status').value,
+    Preorder:$('#se-pre').checked, FromAd:$('#se-ad').checked, PreorderDate:$('#se-predate').value, ArrivedDate:ar, Status:$('#se-status').value,
     DeliverAfter:$('#se-delafter').value, Note:$('#se-note').value.trim() };
   try{
     await api('updateSale',{invoiceNo:inv, patch, edits:t.edits, adds:t.adds});
@@ -3900,7 +3968,7 @@ function renderProductList(q){
   const hb=$('#pos-hide'); if(hb){ hb.className='btn btn-sm '+(hide?'btn-gold':'btn-ghost'); hb.textContent=(hide?'✓ Hiding sold-out':'Hide sold-out')+(soldN?' ('+soldN+')':''); }
   const pc=$('#pos-count'); if(pc) pc.textContent=prods.length+' item(s)';
   box.innerHTML=prods.map(p=>{
-    const low=Number(p.Stock)<=3;
+    const low=Number(p.Stock)<=0;
     let head='';
     if(grpF){ const g=String(p[grpF]||''); if(g!==lastG){ lastG=g; head=`<div class="plist-grp">${g?esc(g):'No '+grpF.toLowerCase()}<span>· ${gc[g]}</span></div>`; } }
     return head+`<div class="pitem" data-act="cart-add" data-id="${esc(p.ID)}">
@@ -4040,6 +4108,7 @@ function renderSales(){
       </div>
       <div class="card cart">
         <h3>Cart</h3>
+        <div style="margin-bottom:10px"><label class="mini-l">📅 Order date (change it for a back-date entry)</label><input class="fullsel" id="s-date" type="date" value="${todayY()}" max="${todayY()}"></div>
         <div>
           <label class="mini-l">Customer</label>
           <input type="hidden" id="s-cust">
@@ -4067,6 +4136,7 @@ function renderSales(){
         <div style="margin-top:8px"><label class="chk"><input type="checkbox" id="s-ad"> 📣 Came from a Facebook ad</label></div>
         <div class="mini" style="margin-top:8px">
           <div id="s-predate-box" style="display:none"><label class="mini-l">Expected date</label><input id="s-predate" type="date"></div>
+          <div id="s-arrived-box" style="display:none"><label class="mini-l">Arrived date (if already here)</label><input id="s-arrived" type="date" max="${todayY()}"></div>
           <div><label class="mini-l">Order status</label><select class="fullsel" id="s-status"><option>Delivered</option><option>Pending</option></select></div>
         </div>
         <div class="mini" style="margin-top:8px">
@@ -4095,7 +4165,7 @@ function renderSales(){
   bindCustSearch();
   state.gift=null; const gi=$('#s-gift'); if(gi) gi.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); giftApply(); } };
   ['s-disc','s-deliv','s-received'].forEach(id=>{ const el=$('#'+id); if(el) el.oninput=renderCart; });
-  const pre=$('#s-pre'); if(pre) pre.onchange=()=>{ $('#s-predate-box').style.display=pre.checked?'':'none'; syncStatus(); if(pre.checked && state.payMode!=='none') setPayMode('adv'); };
+  const pre=$('#s-pre'); if(pre) pre.onchange=()=>{ $('#s-predate-box').style.display=$('#s-arrived-box').style.display=pre.checked?'':'none'; syncStatus(); if(pre.checked && state.payMode!=='none') setPayMode('adv'); };
   const da=$('#s-delafter'); if(da) da.onchange=syncStatus;
   setPayMode(state.payMode||'full');
   renderCart();
@@ -4179,9 +4249,13 @@ async function saveSale(){
   const cust=state.customers.find(c=>String(c.ID)===String(cid));
   const typed=$('#s-cust-q')?$('#s-cust-q').value.trim():'';
   if(!cid && typed && !confirm('"'+typed+'" লিখেছ, কিন্তু list থেকে কোনো customer select করোনি।\n\nOK = customer ছাড়াই save\nCancel = ফিরে গিয়ে select করব')) return;
+  const day=($('#s-date')&&$('#s-date').value)||todayY();
+  if(day>todayY()){ toast('Order date cannot be in the future','err'); return; }
+  const isPre=!!($('#s-pre')&&$('#s-pre').checked), arrived=isPre&&$('#s-arrived')?$('#s-arrived').value:'';
+  if(arrived && (arrived<day || arrived>todayY())){ toast('Arrived date must be between the order date and today','err'); return; }
   const t=cartTotals();
   const recVal=$('#s-received')?$('#s-received').value:'';
-  const sale={ CustomerID:cid, CustomerName:cust?cust.Name:'', Discount:t.discount, Delivery:t.delivery,
+  const sale={ Date:isoFromY(day), ArrivedDate:arrived, CustomerID:cid, CustomerName:cust?cust.Name:'', Discount:t.discount, Delivery:t.delivery,
     Payment:$('#s-pay')?$('#s-pay').value:'Cash', Status:$('#s-status')?$('#s-status').value:'Delivered', Note:'',
     Preorder:!!($('#s-pre')&&$('#s-pre').checked), PreorderDate:($('#s-predate')?$('#s-predate').value:''), FromAd:!!($('#s-ad')&&$('#s-ad').checked),
     DeliverAfter:($('#s-delafter')?$('#s-delafter').value:''), Note:($('#s-note')?$('#s-note').value.trim():''),
@@ -4192,7 +4266,7 @@ async function saveSale(){
   try{
     const r=await api('createSale',{sale, items});
     toast('Invoice '+r.invoiceNo+' saved'+(r.due>0?' · due '+tk(r.due):''),'ok');
-    showInvoice({ InvoiceNo:r.invoiceNo, Date:new Date().toISOString(), CustomerName:sale.CustomerName, CustomerID:sale.CustomerID,
+    showInvoice({ InvoiceNo:r.invoiceNo, Date:sale.Date, CustomerName:sale.CustomerName, CustomerID:sale.CustomerID,
       Preorder:sale.Preorder, PreorderDate:sale.PreorderDate, Note:sale.Note, DeliverAfter:sale.DeliverAfter, Status:sale.Status,
       Subtotal:r.subtotal, Discount:r.discount, Delivery:r.delivery, Total:r.total, Payment:sale.Payment, GiftCode:sale.GiftCode, GiftPct:state.gift?num(state.gift.Pct):0,
       Received:r.received, Due:r.due },
@@ -4203,8 +4277,9 @@ async function saveSale(){
     state.payMode='full'; setPayMode('full');
     pickCustomer('');
     const dz=$('#s-delafter'); if(dz) dz.value=''; const nz=$('#s-note'); if(nz) nz.value='';
-    const pc=$('#s-pre'); if(pc){ pc.checked=false; $('#s-predate-box').style.display='none'; $('#s-predate').value=''; $('#s-status').value='Delivered'; }
+    const pc=$('#s-pre'); if(pc){ pc.checked=false; $('#s-predate-box').style.display='none'; $('#s-predate').value=''; $('#s-arrived-box').style.display='none'; $('#s-arrived').value=''; $('#s-status').value='Delivered'; }
     const ac=$('#s-ad'); if(ac) ac.checked=false;
+    const od=$('#s-date'); if(od) od.value=todayY();
     renderProductList($('#pos-search')?$('#pos-search').value:''); renderCart();
   }catch(e){ toast(e.message,'err'); if(btn){ btn.textContent='Save & invoice'; btn.disabled=false; } }
 }
@@ -4453,6 +4528,14 @@ function repApply(){
 }
 function repSetPreset(k){ state.repRange=repPresetRange(k); loadingView('Building reports…'); loadReport(); }
 
+function brandDraw(){
+  const all=(state.repData&&state.repData.byBrand)||[], n=state.brandN||8, tb=$('#brand-body'); if(!tb) return;
+  tb.innerHTML=all.slice(0,n).map(b=>`<tr>
+      <td><strong>${esc(b.brand)}</strong></td><td class="num tnum">${b.qty}</td>
+      <td class="num tnum">${tk(b.revenue)}</td><td class="num tnum money pos">${tk(b.profit)}</td>
+      <td class="num tnum">${pct(b.revenue?b.profit/b.revenue*100:0)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">—</td></tr>';
+  $('#brand-more').innerHTML=loadMoreHtml(n, all.length, 'brand-more');
+}
 function renderReports(d){
   const s=d.summary, r=state.repRange;
   const on=k=>r.preset===k?'btn-gold':'btn-ghost';
@@ -4463,19 +4546,12 @@ function renderReports(d){
       <td class="num tnum money pos">${tk(p.profit)}</td></tr>`).join('')
     || `<tr><td colspan="5" class="empty">No sales in this range.</td></tr>`;
 
-  const brands=(d.byBrand||[]).map(b=>`<tr>
-      <td><strong>${esc(b.brand)}</strong></td><td class="num tnum">${b.qty}</td>
-      <td class="num tnum">${tk(b.revenue)}</td><td class="num tnum money pos">${tk(b.profit)}</td>
-      <td class="num tnum">${pct(b.revenue?b.profit/b.revenue*100:0)}</td></tr>`).join('')
-    || `<tr><td colspan="5" class="empty">—</td></tr>`;
+  state.brandN=8;
 
   const custs=(d.byCustomer||[]).slice(0,12).map(c=>`<tr>
       <td><strong>${esc(c.name)}</strong></td><td class="num tnum">${c.orders}</td>
       <td class="num tnum">${tk(c.spent)}</td><td class="num tnum money pos">${tk(c.profit)}</td></tr>`).join('')
     || `<tr><td colspan="4" class="empty">—</td></tr>`;
-
-  const pays=Object.keys(d.byPayment||{}).map(k=>`<span class="pill brand" style="margin:0 6px 6px 0; display:inline-block">${esc(k)}: ${tk(d.byPayment[k])}</span>`).join('')
-    || '<span style="color:var(--muted); font-size:13px">—</span>';
 
   const gross=s.subtotal - s.cogs;
   $('#view').innerHTML=`
@@ -4509,30 +4585,35 @@ function renderReports(d){
       <div class="tile gold"><span class="glyph">👗</span><div class="tk">Dress sold · Selected dates</div><div class="tv" data-count="${d.dress.range}" data-plain="1">0</div><div class="tm">${r.from?fdate(r.from):'start'} → ${r.to?fdate(r.to):'today'}</div></div>
     </div>
 
-    <div class="card panel" style="margin-bottom:16px">
-      <h3>This year vs last year <span class="count">${d.yoy.year} vs ${d.yoy.year-1}</span></h3>
-      <canvas id="yoychart" height="150"></canvas>
-    </div>
-
-    <div class="card panel" style="margin-bottom:16px">
-      <h3>Pre-orders <span class="count">${d.yoy.year} · month by month</span></h3>
+    <h3 class="rep-h">Pre-orders</h3>
       <div class="rep-tiles three">
         <div class="tile indigo"><span class="glyph">✅</span><div class="tk">Pre-order dress</div><div class="tv" data-count="${d.preorder.count}" data-plain="1">0</div><div class="tm">in selected dates</div></div>
         <div class="tile gold"><span class="glyph">⏳</span><div class="tk">Pending dress</div><div class="tv" data-count="${d.preorder.pending}" data-plain="1">0</div><div class="tm">${d.preorder.delivered} dress delivered</div></div>
         <div class="tile emerald"><span class="glyph">৳</span><div class="tk">Pre-order sales</div><div class="tv" data-count="${d.preorder.amount}">৳0</div><div class="tm">after discount</div></div>
       </div>
-      <canvas id="prechart" height="130"></canvas>
-    </div>
 
-    ${giftReportCard(r)}
-    <div class="card panel" style="margin-bottom:16px">
-      <h3>Best-selling products <button class="btn-icon" data-act="rep-export-products" style="font-weight:600">⤓ CSV</button></h3>
-      <div class="table-wrap" style="max-height:420px; overflow:auto"><table class="rt">
+    <div class="row2 rgrid">
+      <div class="card panel">
+        <h3>This year vs last year <span class="count">${d.yoy.year} vs ${d.yoy.year-1}</span></h3>
+        <div class="chart-sm"><canvas id="yoychart"></canvas></div>
+      </div>
+      <div class="card panel">
+        <h3>Pre-orders <span class="count">${d.yoy.year} · month by month</span></h3>
+        <div class="chart-sm"><canvas id="prechart"></canvas></div>
+      </div>
+      <div class="card panel">
+        <h3>Best-selling products <button class="btn-icon" data-act="rep-export-products" style="font-weight:600">⤓ CSV</button></h3>
+      <div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt">
         <thead><tr><th class="num">#</th><th>Product</th><th class="num">Qty</th><th class="num">Revenue</th><th class="num">Profit</th></tr></thead>
         <tbody>${best}</tbody></table></div>
-    </div>
-
-    <div class="row2">
+      </div>
+      <div class="card panel">
+        <h3>Brand performance <button class="btn-icon" data-act="rep-export-brands" style="font-weight:600">⤓ CSV</button></h3>
+        <div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt">
+          <thead><tr><th>Brand</th><th class="num">Qty</th><th class="num">Revenue</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
+          <tbody id="brand-body"></tbody></table></div>
+        <div id="brand-more" style="text-align:center; margin-top:10px"></div>
+      </div>
       <div class="card panel">
         <h3>Profit / Loss</h3>
         <div class="table-wrap"><table class="rt">
@@ -4547,25 +4628,15 @@ function renderReports(d){
         </table></div>
       </div>
       <div class="card panel">
-        <h3>Brand performance <button class="btn-icon" data-act="rep-export-brands" style="font-weight:600">⤓ CSV</button></h3>
-        <div class="table-wrap"><table class="rt">
-          <thead><tr><th>Brand</th><th class="num">Qty</th><th class="num">Revenue</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
-          <tbody>${brands}</tbody></table></div>
-      </div>
-    </div>
-
-    <div class="row2" style="margin-top:16px">
-      <div class="card panel">
         <h3>Top customers</h3>
-        <div class="table-wrap" style="max-height:360px; overflow:auto"><table class="rt">
+        <div class="table-wrap" style="max-height:300px; overflow:auto"><table class="rt">
           <thead><tr><th>Customer</th><th class="num">Orders</th><th class="num">Spent</th><th class="num">Profit</th></tr></thead>
           <tbody>${custs}</tbody></table></div>
       </div>
-      <div class="card panel">
-        <h3>Payment methods</h3>
-        <div>${pays}</div>
-      </div>
-    </div>`;
+      ${preTimeCard()}
+    </div>
+    ${giftReportCard(r)}`;
+  brandDraw();
   drawYoY(d); drawPre(d); animateTiles();
 }
 function L_monthSummary(mk){
@@ -4667,7 +4738,7 @@ function drawYoY(d){
     data:{ labels:MONTHS, datasets:[
       { label:String(d.yoy.year),   data:d.yoy.cur,  backgroundColor:c.gold, borderRadius:5, maxBarThickness:20 },
       { label:String(d.yoy.year-1), data:d.yoy.prev, backgroundColor:c.gold2, borderRadius:5, maxBarThickness:20 } ]},
-    options:{ plugins:{ legend:{display:true, position:'top', labels:{color:c.muted, boxWidth:12, font:{size:11}}},
+    options:{ maintainAspectRatio:false, plugins:{ legend:{display:true, position:'top', labels:{color:c.muted, boxWidth:12, font:{size:11}}},
         tooltip:{callbacks:{label:c2=>c2.dataset.label+': '+tk(c2.raw)}} },
       scales:{ y:{ticks:{callback:v=>v>=1000?(v/1000)+'k':v, color:c.muted}, grid:{color:c.line}},
                x:{ticks:{color:c.muted}, grid:{display:false}} } }
@@ -4681,7 +4752,7 @@ function drawPre(d){
     data:{ labels:MONTHS, datasets:[
       { label:'Delivered', data:p.monthlyDelivered, backgroundColor:'#2f9e6e', borderRadius:4, maxBarThickness:26 },
       { label:'Pending',   data:p.monthlyPending,   backgroundColor:'#e0a02c', borderRadius:4, maxBarThickness:26 } ]},
-    options:{ plugins:{ legend:{display:true, position:'top', labels:{color:c.muted, boxWidth:12, font:{size:11}}},
+    options:{ maintainAspectRatio:false, plugins:{ legend:{display:true, position:'top', labels:{color:c.muted, boxWidth:12, font:{size:11}}},
         tooltip:{callbacks:{ label:x=>x.dataset.label+': '+x.raw, footer:items=>'Sales: '+tk(p.monthlyAmount[items[0].dataIndex]) }} },
       scales:{ y:{stacked:true, beginAtZero:true, ticks:{stepSize:1, precision:0, color:c.muted}, grid:{color:c.line}},
                x:{stacked:true, ticks:{color:c.muted}, grid:{display:false}} } }
@@ -5244,7 +5315,10 @@ document.addEventListener('click', function(e){
     case 'sale-cancel': cancelSale(el.dataset.inv); break;
     case 'recent-sales': state.recentN=25; recentSales(); break;
     case 'recent-more': recentMore(); break;
-    case 'home-more': if(state.homeMore) state.homeMore(); break;
+    case 'cal-day': calPick(el.dataset.d); break;
+    case 'cal-move': calMove(Number(el.dataset.n)); break;
+    case 'cal-today': state.cal=null; calDraw(); break;
+    case 'brand-more': state.brandN=(state.brandN||8)+10; brandDraw(); break;
     case 'sh-add': { const S=shipLoad(); S.rows.push(shipBlank(S.rows[S.rows.length-1])); shipSave(); renderShipment();
       const L=document.querySelectorAll('[data-f="name"]'); if(L.length) L[L.length-1].focus(); break; }
     case 'sh-dup': { const S=shipLoad(), i=Number(el.dataset.i); S.rows.splice(i+1,0,Object.assign({},S.rows[i])); shipSave(); renderShipment(); break; }
